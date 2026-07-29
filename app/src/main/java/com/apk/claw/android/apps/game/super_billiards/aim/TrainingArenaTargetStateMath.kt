@@ -10,7 +10,8 @@ object TrainingArenaTargetStateMath {
     const val DEFAULT_SCREENSHOT_FAILURE_LIMIT = 4
 
     private const val MIN_STABLE_RADIUS_RATIO = 0.78
-    private const val MAX_STABLE_RADIUS_RATIO = 1.32
+    private const val MAX_STABLE_RADIUS_RATIO = 1.34
+    private const val SMALL_RACK_MAX_STABLE_RADIUS_RATIO = 1.50
     private const val MAX_STABLE_ASPECT_RATIO = 1.75
     private const val MIN_STABLE_FILL_RATIO = 0.24
     private const val RAW_HUD_COUNT_TOLERANCE = 2
@@ -115,6 +116,11 @@ object TrainingArenaTargetStateMath {
         }
         val rawTargetSetExecutable = hudTargetCount == null ||
             abs(rawVisualTargetCount - hudTargetCount) <= RAW_HUD_COUNT_TOLERANCE
+        val maximumStableRadiusRatio = if (hudTargetCount in 1..2) {
+            SMALL_RACK_MAX_STABLE_RADIUS_RATIO
+        } else {
+            MAX_STABLE_RADIUS_RATIO
+        }
         val stableTargetIds = mutableListOf<String>()
         val guideRecoveredTargetIds = mutableListOf<String>()
         val temporallyTrustedGuideClusterRecoveredTargetIds = mutableListOf<String>()
@@ -128,7 +134,7 @@ object TrainingArenaTargetStateMath {
                 !target.radiusPx.isFinite() || target.radiusPx <= 0.0 -> "invalid_radius"
                 !target.countable -> "non_target_or_uncountable_blob"
                 radiusRatio != null && radiusRatio < MIN_STABLE_RADIUS_RATIO -> "radius_below_stable_band"
-                radiusRatio != null && radiusRatio > MAX_STABLE_RADIUS_RATIO -> "radius_above_stable_band"
+                radiusRatio != null && radiusRatio > maximumStableRadiusRatio -> "radius_above_stable_band"
                 aspectRatio == null || aspectRatio > MAX_STABLE_ASPECT_RATIO -> "elongated_prediction_or_cue_fragment"
                 !target.fillRatio.isFinite() || target.fillRatio < MIN_STABLE_FILL_RATIO -> "sparse_prediction_or_collision_fragment"
                 else -> null

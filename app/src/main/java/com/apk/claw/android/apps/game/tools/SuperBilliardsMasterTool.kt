@@ -195,7 +195,8 @@ class SuperBilliardsMasterTool : BaseTool() {
         private const val GEOMETRY_AIM_CLICK_MIN_CUE_RADIUS_MULTIPLIER = 1.55
         private const val GEOMETRY_AIM_CLICK_SETTLE_MS = 180L
         private const val SINGLE_BALL_GHOST_CENTER_TAP_SETTLE_MS = 700L
-        private const val SINGLE_BALL_MIDDLE_POCKET_TARGET_RESPONSE_COMPENSATION_DEG = 14.0
+        private const val SINGLE_BALL_MIDDLE_POCKET_TARGET_RESPONSE_COMPENSATION_DEG = 7.0
+        private const val SINGLE_BALL_GHOST_CENTER_FIXED_POWER = 0.50
         private const val GEOMETRY_AIM_CLICK_CONFIRM_RETRY_MS = 220L
         private const val TRAINING_TAP_CORRECTION_MAX_ATTEMPTS = 1
         private const val TRAINING_TAP_CORRECTION_PROBE_DEG = 1.0
@@ -368,6 +369,22 @@ JSON 格式：
 {"screenState":"GAME_OVER","action":"finish","confidence":0.95}
 {"screenState":"LOBBY","action":"tap","target":{"x":500,"y":900},"confidence":0.85}
 """
+        private const val PURE_LLM_FULL_CONTROL_SYSTEM_PROMPT = """
+你是《超级台球大师》的纯视觉动作控制器。只根据当前截图决定下一步。
+只输出一个合法 JSON 对象；不要 Markdown、不要解释、不要 confidence、不要 reason、不要任何额外字段。
+
+只允许以下五种动作及其字段：
+- wait: screenState, action
+- finish: screenState, action
+- tap: screenState, action, target:{x,y}
+- powerShot: screenState, action, power
+- aimAndShot: screenState, action, target:{fromX,fromY,toX,toY}, power
+
+坐标必须是截图内 0~1000 相对坐标；power 必须在 0.2~1.0。
+如果方向需要改变后再击球，必须在同一次回复输出 aimAndShot；当前方向已经合适才输出 powerShot。
+球在运动、不是我方回合或无法安全判断时输出 wait；看到结算/胜负页面输出 finish；只点击清晰可见的开始/匹配/继续/确认/关闭按钮。
+禁止输出 localAimScan、aimDrag、setSpin、drag、shotCandidates、目标球/袋口、球数、几何点位、训练字段或任何其它字段。
+"""
         private const val FAST_SYSTEM_PROMPT = """
 你是《超级台球大师》视觉控制器，只输出 JSON。
 动作只用 tap、powerShot、localAimScan、wait、finish。
@@ -401,6 +418,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         ToolParameter("save_screenshots", "boolean", "是否保存每步截图到轨迹目录，默认 false；调试时可设为 true", false),
         ToolParameter("enable_highlight_playbook", "boolean", "是否把离线高光短手册注入视觉提示；默认 false，当前只用于识别标签，不执行杆法/方向", false),
         ToolParameter("enable_aim_control", "boolean", "是否允许模型通过 aimDrag/aimAndShot 调整球杆方向；默认 false", false),
+        ToolParameter("pure_llm_full_control", "boolean", "是否仅让大模型按最小动作契约决定 wait/finish/tap/powerShot/aimAndShot；默认 false", false),
         ToolParameter("enable_spin_control", "boolean", "是否允许模型通过 setSpin/aimAndShot 使用左侧旋转面板；默认 false", false),
         ToolParameter("strict_aim_confirmation", "boolean", "方向控制开启时是否要求先确认目标球延长线指向袋口再击球；默认 false", false),
         ToolParameter("local_aim_scan", "boolean", "方向控制开启且未对准时，是否由工具本地持续旋转球杆并用图像检测目标球延长线对准袋口中心；默认 false", false),
@@ -456,25 +474,27 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         val saveScreenshots = optionalBoolean(params, "save_screenshots", false)
         val enableHighlightPlaybook = optionalBoolean(params, "enable_highlight_playbook", false)
         val enableAimControl = optionalBoolean(params, "enable_aim_control", false)
+        val pureLlmFullControl = optionalBoolean(params, "pure_llm_full_control", false)
         val enableSpinControl = optionalBoolean(params, "enable_spin_control", false)
-        val strictAimConfirmation = optionalBoolean(params, "strict_aim_confirmation", false)
+        val strictAimConfirmation = if (pureLlmFullControl) false else optionalBoolean(params, "strict_aim_confirmation", false)
         val challengeMode = optionalBoolean(params, "challenge_mode", false)
         val challengeTargetBalls = optionalNumber(params, "challenge_target_balls", 1.0).roundToInt().coerceIn(1, 15)
-        val localAimScan = optionalBoolean(params, "local_aim_scan", enableAimControl)
+        val localAimScan = if (pureLlmFullControl) false else optionalBoolean(params, "local_aim_scan", enableAimControl)
         val stopOnChallengeMiss = optionalBoolean(params, "stop_on_challenge_miss", challengeMode)
         val maxMisses = optionalNumber(params, "max_misses", 5.0).roundToInt().coerceIn(1, 20)
         val requestedGameMode = optionalString(params, "game_mode", "unknown").trim().ifEmpty { "unknown" }
         val recordTrainingSamples = optionalBoolean(params, "record_training_samples", true)
         val saveTrainingScreenshots = optionalBoolean(params, "save_training_screenshots", recordTrainingSamples)
         val requestedFastVlmMode = optionalBoolean(params, "fast_vlm_mode", false)
+        val maxVlmTimeoutMs = if (pureLlmFullControl) 60_000L else 30_000L
         val fastVlmTimeoutMs = optionalNumber(params, "fast_vlm_timeout_ms", FAST_VLM_REQUEST_TIMEOUT_MS.toDouble())
             .toLong()
-            .coerceIn(3000L, 30000L)
+            .coerceIn(3000L, maxVlmTimeoutMs)
         val llmSelectShotCandidate = optionalBoolean(params, "llm_select_shot_candidate", false)
         val trainingFixedShotPower = optionalNumber(params, "training_fixed_shot_power", -1.0)
             .takeIf { it in 0.05..1.0 }
         val trainingArenaMode = challengeMode && stopOnChallengeMiss && !llmSelectShotCandidate
-        val singleBallTrainingMode = trainingArenaMode && challengeTargetBalls == 1
+        val singleBallTrainingMode = trainingArenaMode
         val gameMode = if (
             trainingArenaMode && normalizePolicyText(requestedGameMode) in setOf("unknown", "8_ball_ranked", "8ball_ranked", "ranked_8_ball")
         ) {
@@ -805,6 +825,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                     enableSpinControl = enableSpinControl,
                     strictAimConfirmation = strictAimConfirmation,
                     localAimScan = localAimScan,
+                    pureLlmFullControl = pureLlmFullControl,
                     challengeMode = challengeMode,
                     stopOnChallengeMiss = stopOnChallengeMiss,
                     challengeTargetBalls = challengeTargetBalls,
@@ -817,7 +838,13 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 )
 
                 val messages = listOf<ChatMessage>(
-                    SystemMessage.from(if (fastVlmMode) FAST_SYSTEM_PROMPT else SYSTEM_PROMPT),
+                    SystemMessage.from(
+                        when {
+                            pureLlmFullControl -> PURE_LLM_FULL_CONTROL_SYSTEM_PROMPT
+                            fastVlmMode -> FAST_SYSTEM_PROMPT
+                            else -> SYSTEM_PROMPT
+                        }
+                    ),
                     UserMessage.from(
                         ImageContent.from(encodedImage.orEmpty(), "image/jpeg"),
                         TextContent(userPrompt)
@@ -1230,7 +1257,8 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
             }
             decision.addProperty("trainingArenaMode", trainingArenaMode)
             decision.addProperty("singleBallTrainingMode", singleBallTrainingMode)
-            decision.addProperty("trainingGhostBallCenterTapOnly", singleBallTrainingMode)
+            decision.addProperty("trainingGhostBallCenterTapOnly", trainingArenaMode)
+            decision.addProperty("trainingSequentialGhostBallMode", trainingArenaMode && challengeTargetBalls > 1)
             trainingFixedShotPower?.let { power ->
             decision.addProperty("trainingFixedShotPower", power)
             }
@@ -1267,6 +1295,12 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                     decision.addProperty("reason", "zero object balls confirmed; wait for the Fill Game Info page before declaring success")
                 }
                 TrainingArenaSuccessGateMath.State.SUCCESS_CONFIRMED -> {
+                    screenState = "CHALLENGE_SUCCESS"
+                    action = "finish"
+                    outcome = "success"
+                    decision.addProperty("screenState", screenState)
+                    decision.addProperty("action", action)
+                    decision.addProperty("outcome", outcome)
                     decision.addProperty("trainingArenaSuccessFormConfirmed", true)
                 }
                 TrainingArenaSuccessGateMath.State.CONTINUE_PLAYING -> Unit
@@ -4378,25 +4412,6 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 }
             }, targetLockInStableSet = false)
         }
-        if (trainingArenaMode && !singleBallTrainingMode && trainingFallbackDirectionRestored) {
-            return trainingArenaCurrentDirectionFallbackDecision(
-                reason = "locked-target direction was restored on the prior action and is confirmed on this fresh frame; shoot full power now",
-                cueBall = cueBall,
-                targetBall = trainingTargetBall,
-                targetLockSource = trainingTargetLockSource,
-                screenW = screenW,
-                screenH = screenH,
-                rejectedCandidateIds = rejectedCandidateIds,
-                candidates = emptyList(),
-                policy = policy,
-                initialDirectionPreserved = true,
-                targetGuideMatch = selectedTrainingTargetGuideMatch,
-            ).apply {
-                addProperty("trainingFallbackDirectionRestored", true)
-                addProperty("trainingFallbackDirectionConfirmedOnFreshFrame", true)
-                attachTrainingTargetSetDiagnostics(this, targetLockInStableSet = true)
-            }
-        }
         val candidateTargetBalls = if (trainingArenaMode) {
             trainingTargetBall?.let(::listOf) ?: stableTrainingTargetBalls
         } else {
@@ -4422,34 +4437,17 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                         "no untested geometry candidate can establish a new target lock; reset perception instead of shooting targetless",
                     )
                 }
-                if (singleBallTrainingMode) {
-                    return trainingArenaTransientWaitDecision(
-                        reason = "single-ball ghost-ball mode found no candidate; wait for a fresh table frame instead of changing direction or shooting full power",
-                        trainingLockedTargetBallCenter = trainingLockedTargetBallCenter,
-                        screenW = screenW,
-                        screenH = screenH,
-                        targetLockSource = trainingTargetLockSource,
-                        targetGuideMatch = selectedTrainingTargetGuideMatch,
-                    ).apply {
-                        addProperty("screenState", "TRAINING_ARENA_SINGLE_BALL_CANDIDATE_WAIT")
-                        addProperty("singleBallTrainingMode", true)
-                        addProperty("trainingGhostBallCenterTapOnly", true)
-                        addProperty("trainingKeepCurrentDirectionFullPower", false)
-                        attachTrainingTargetSetDiagnostics(this, targetLockInStableSet = true)
-                    }
-                }
-                return trainingArenaCurrentDirectionFallbackDecision(
-                    reason = "all pocket directions for the locked target were rejected; keep the current direction and shoot full power",
-                    cueBall = cueBall,
-                    targetBall = trainingTargetBall,
-                    targetLockSource = trainingTargetLockSource,
+                return trainingArenaTransientWaitDecision(
+                    reason = "training ghost-ball planner found no unblocked candidate; wait for a fresh table frame instead of changing direction or firing full power",
+                    trainingLockedTargetBallCenter = trainingLockedTargetBallCenter,
                     screenW = screenW,
                     screenH = screenH,
-                    rejectedCandidateIds = rejectedCandidateIds,
-                    candidates = candidates,
-                    policy = policy,
+                    targetLockSource = trainingTargetLockSource,
                     targetGuideMatch = selectedTrainingTargetGuideMatch,
                 ).apply {
+                    addProperty("screenState", "TRAINING_ARENA_GEOMETRY_CANDIDATE_WAIT")
+                    addProperty("trainingGhostBallCenterTapOnly", true)
+                    addProperty("trainingKeepCurrentDirectionFullPower", false)
                     attachTrainingTargetSetDiagnostics(this, targetLockInStableSet = true)
                 }
             }
@@ -4484,23 +4482,20 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                     "all geometry candidates for target reacquisition were physically invalid; reset perception instead of shooting targetless",
                 )
             }
-            return trainingArenaCurrentDirectionFallbackDecision(
-                reason = "all generated pocket candidates for the locked target were physically invalid; preserve the current target direction and shoot full power",
-                cueBall = cueBall,
-                targetBall = trainingTargetBall,
-                targetLockSource = trainingTargetLockSource,
+            return trainingArenaTransientWaitDecision(
+                reason = "all generated pocket candidates for the locked target are physically invalid; wait and replan instead of preserving direction or firing full power",
+                trainingLockedTargetBallCenter = trainingLockedTargetBallCenter,
                 screenW = screenW,
                 screenH = screenH,
-                rejectedCandidateIds = rejectedCandidateIds,
-                candidates = availableCandidates,
-                policy = policy,
-                initialDirectionPreserved = true,
+                targetLockSource = trainingTargetLockSource,
                 targetGuideMatch = selectedTrainingTargetGuideMatch,
             ).apply {
+                addProperty("screenState", "TRAINING_ARENA_GEOMETRY_CANDIDATE_WAIT")
+                addProperty("trainingGhostBallCenterTapOnly", true)
+                addProperty("trainingKeepCurrentDirectionFullPower", false)
                 addProperty("allGeneratedCandidatesGeometricallyRejected", true)
                 addProperty("generatedCandidateCount", availableCandidates.size)
                 addProperty("trainingPredictionValidationEligibleCount", trainingPredictionValidationEligibleCount)
-                addProperty("trainingPhysicalInvalidFallback", true)
                 attachTrainingTargetSetDiagnostics(this, targetLockInStableSet = true)
             }
         }
@@ -4513,19 +4508,17 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                         "no geometry candidate could be ranked for target reacquisition; reset perception instead of shooting targetless",
                     )
                 }
-                return trainingArenaCurrentDirectionFallbackDecision(
-                    reason = "all generated pocket candidates for the locked target were geometrically rejected; preserve the current target direction and shoot full power",
-                    cueBall = cueBall,
-                    targetBall = trainingTargetBall,
-                    targetLockSource = trainingTargetLockSource,
+                return trainingArenaTransientWaitDecision(
+                    reason = "no generated pocket candidate can be ranked for a ghost-ball shot; wait and replan instead of preserving direction or firing full power",
+                    trainingLockedTargetBallCenter = trainingLockedTargetBallCenter,
                     screenW = screenW,
                     screenH = screenH,
-                    rejectedCandidateIds = rejectedCandidateIds,
-                    candidates = availableCandidates,
-                    policy = policy,
-                    initialDirectionPreserved = true,
+                    targetLockSource = trainingTargetLockSource,
                     targetGuideMatch = selectedTrainingTargetGuideMatch,
                 ).apply {
+                    addProperty("screenState", "TRAINING_ARENA_GEOMETRY_CANDIDATE_WAIT")
+                    addProperty("trainingGhostBallCenterTapOnly", true)
+                    addProperty("trainingKeepCurrentDirectionFullPower", false)
                     addProperty("allGeneratedCandidatesGeometricallyRejected", true)
                     addProperty("generatedCandidateCount", availableCandidates.size)
                     addProperty(
@@ -4599,7 +4592,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         } else {
             localGeometryCandidateCanExecute(policy, selected, challengeMode, trainingArenaMode)
         }
-        val singleBallCandidateRejectReason = if (singleBallTrainingMode && !canExecuteAim) {
+        val trainingCandidateRejectReason = if (trainingArenaMode && !canExecuteAim) {
             selected.pocketCapturePlan?.rejectReason
                 ?: selected.rejectReason
                 ?: selected.trainingGeometryReview?.let(TrainingCandidateGeometryMath::singleTapGhostBallRejectReason)
@@ -4620,12 +4613,10 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 "timeout_llm_candidate_local_geometry",
                 "timeout_local_geometry_candidate",
             )
-            val singleBallCandidateRejected = singleBallTrainingMode && !canExecuteAim
+            val trainingCandidateRejected = trainingArenaMode && !canExecuteAim
             return fastDecision(
-                screenState = if (singleBallCandidateRejected) {
-                    "TRAINING_ARENA_SINGLE_BALL_CANDIDATE_WAIT"
-                } else if (trainingArenaMode) {
-                    "TRAINING_ARENA_KEEP_CURRENT_DIRECTION_FULL_POWER"
+                screenState = if (trainingCandidateRejected) {
+                    "TRAINING_ARENA_GEOMETRY_CANDIDATE_WAIT"
                 } else if (noClearShotBlocked) {
                     "REJECT_CURRENT_CANDIDATE_AND_REPLAN"
                 } else if (challengeMode) {
@@ -4633,18 +4624,16 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 } else {
                     "LOCAL_GEOMETRY_OBSERVE_ONLY"
                 },
-                action = if (singleBallCandidateRejected || noClearShotBlocked) "wait" else "powerShot",
-                confidence = if (singleBallCandidateRejected) {
+                action = if (trainingCandidateRejected || noClearShotBlocked) "wait" else "powerShot",
+                confidence = if (trainingCandidateRejected) {
                     0.38
                 } else if (challengeMode) {
                     0.62
                 } else {
                     roundMetric((0.28 + score * 0.28).coerceIn(0.28, 0.56))
                 },
-                reason = if (singleBallCandidateRejected) {
-                    "single-ball ghost-ball planner rejected ${selected.id}: $singleBallCandidateRejectReason; replan a pocket capture direction instead of changing direction or firing"
-                } else if (trainingArenaMode) {
-                    "locked target has no executable pocket direction; keep the original direction and shoot full power selected=${selected.id} localScore=${roundMetric(selected.localScore, 3)} rankScore=${roundMetric(score, 3)} cutAngleDeg=${roundMetric(selected.cutAngleDeg)}"
+                reason = if (trainingCandidateRejected) {
+                    "training ghost-ball planner rejected ${selected.id}: $trainingCandidateRejectReason; replan a pocket capture direction instead of changing direction or firing"
                 } else if (challengeMode) {
                     if (noClearShotBlocked) {
                         "challenge target prediction found no executable one-shot pot; block blind full-power shot and wait selected=${selected.id} localScore=${roundMetric(selected.localScore, 3)} rankScore=${roundMetric(score, 3)} cutAngleDeg=${roundMetric(selected.cutAngleDeg)} source=$source"
@@ -4657,9 +4646,9 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
             ).apply {
                 addProperty(
                     "fastDecisionSource",
-                    if (singleBallCandidateRejected) "single_ball_pocket_capture_replan" else observeSource,
+                    if (trainingCandidateRejected) "training_geometry_candidate_replan" else observeSource,
                 )
-                addProperty("localGeometryObserveOnly", !singleBallCandidateRejected)
+                addProperty("localGeometryObserveOnly", !trainingCandidateRejected)
                 addProperty("localGeometryObservedBestCandidateId", observedSelected.id)
                 addProperty("localGeometryBestCandidateId", selected.id)
                 addProperty("localGeometryExecutableCandidateId", bestExecutableCandidate?.id)
@@ -4681,22 +4670,23 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 addProperty("localGeometryBallCount", blobs.size)
                 addProperty("localGeometryTargetCount", targetBalls.size)
                 if (trainingArenaMode) {
-                    addProperty("trainingKeepCurrentDirectionFullPower", !singleBallCandidateRejected)
-                    addProperty("trainingInitialDirectionPreserved", !singleBallCandidateRejected && rejectedCandidateIds.isEmpty())
+                    addProperty("trainingGhostBallCenterTapOnly", true)
+                    addProperty("trainingSequentialGhostBallMode", !singleBallTrainingMode)
+                    addProperty("trainingKeepCurrentDirectionFullPower", false)
+                    addProperty("trainingInitialDirectionPreserved", false)
                     attachTrainingArenaTargetContext(this, trainingTargetBall, trainingTargetLockSource, screenW, screenH, selectedTrainingTargetGuideMatch)
                     addProperty("trainingReplanDirectionRestored", trainingReplanDirectionRestored)
                     attachTrainingTargetSetDiagnostics(this, targetLockInStableSet = trainingTargetBall != null)
                 }
-                if (singleBallCandidateRejected) {
-                    addProperty("singleBallTrainingMode", true)
+                if (trainingCandidateRejected) {
                     addProperty("trainingGhostBallCenterTapOnly", true)
                     addProperty("candidateRejected", true)
                     addProperty("candidate_rejected", true)
                     addProperty("replanAction", "REJECT_CURRENT_CANDIDATE_AND_REPLAN")
-                    addProperty("pocketCaptureRejectReason", singleBallCandidateRejectReason)
+                    addProperty("pocketCaptureRejectReason", trainingCandidateRejectReason)
                     addProperty("shotFired", false)
                     addProperty("rankedUnclearTargetShot", false)
-                    addProperty("rankedUnclearTargetReason", "single_ball_pocket_capture_candidate_rejected")
+                    addProperty("rankedUnclearTargetReason", "training_pocket_capture_candidate_rejected")
                 } else if (challengeMode) {
                     addProperty("challengeNoClearPotFullPower", !noClearShotBlocked)
                     addProperty("candidateRejected", noClearShotBlocked)
@@ -4742,7 +4732,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 attachShotCandidates(this, candidates, policy)
             }
         }
-        val actionName = if (singleBallTrainingMode) "localAimScan" else if (selected.currentLinePottable) "powerShot" else "localAimScan"
+        val actionName = if (trainingArenaMode) "localAimScan" else if (selected.currentLinePottable) "powerShot" else "localAimScan"
         return fastDecision(
             screenState = "LOCAL_GEOMETRY_CANDIDATE_SHOT",
             action = actionName,
@@ -4760,6 +4750,9 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
             addProperty("localGeometryBallCount", blobs.size)
             addProperty("localGeometryTargetCount", targetBalls.size)
             if (trainingArenaMode) {
+                addProperty("trainingGhostBallCenterTapOnly", true)
+                addProperty("trainingSequentialGhostBallMode", !singleBallTrainingMode)
+                addProperty("trainingKeepCurrentDirectionFullPower", false)
                 attachTrainingArenaTargetContext(
                     this,
                     selectedTrainingTargetBall,
@@ -6508,7 +6501,15 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                         middlePocketOutwardAimRadiusMultiplier = GEOMETRY_AIM_MIDDLE_POCKET_CAPTURE_OUTWARD_RADIUS_MULTIPLIER,
                     )
                 }
-                val safeTargetPocketPoint = if (singleBallPredictionOnly) {
+                val safeTargetPocketPoint = if (
+                    singleBallPredictionOnly &&
+                    (pocket.name == "top_middle" || pocket.name == "bottom_middle")
+                ) {
+                    TrainingSafePocketMath.Point(
+                        x = targetPocketCenter.x.toDouble(),
+                        y = targetPocketCenter.y.toDouble(),
+                    )
+                } else if (singleBallPredictionOnly) {
                     TrainingSafePocketMath.directVirtualPocketAimPoint(
                         targetBall = TrainingSafePocketMath.Point(targetBallCenter.x.toDouble(), targetBallCenter.y.toDouble()),
                         targetPocket = TrainingSafePocketMath.Point(targetPocketCenter.x.toDouble(), targetPocketCenter.y.toDouble()),
@@ -6633,7 +6634,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                     )
                 }
                 val localScore = candidateLocalScore(rejectReason, false, null, cutAngleDeg, cueToGhostDistance, pocketDistance, screenW, screenH)
-                val trainingPowerSelection = if (trainingArenaMode) {
+                val trainingPowerSelection = if (trainingArenaMode && !singleBallPredictionOnly) {
                     trainingTargetedPowerSelection(
                         policy = policy,
                         cutAngleDeg = cutAngleDeg,
@@ -6645,8 +6646,12 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 } else {
                     null
                 }
-                val recommendedPower = trainingPowerSelection?.power
+                val recommendedPower = if (singleBallPredictionOnly) {
+                    SINGLE_BALL_GHOST_CENTER_FIXED_POWER
+                } else {
+                    trainingPowerSelection?.power
                     ?: geometryAimShotPower(cutAngleDeg, cueToGhostDistance, pocketDistance, screenW)
+                }
                 index += 1
                 candidates.add(
                     ShotCandidate(
@@ -6672,7 +6677,11 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                         rejectReason = rejectReason,
                         localScore = localScore,
                         recommendedPower = recommendedPower,
-                        recommendedPowerSource = trainingPowerSelection?.source ?: "geometry_heuristic",
+                        recommendedPowerSource = if (singleBallPredictionOnly) {
+                            "single_ball_prediction_fixed_power"
+                        } else {
+                            trainingPowerSelection?.source ?: "geometry_heuristic"
+                        },
                         recommendedPowerNeighborCount = trainingPowerSelection?.prediction?.neighborCount,
                         recommendedPowerNearestDistance = trainingPowerSelection?.prediction?.nearestDistance,
                         recommendedPowerKnnRejectedOutOfDistribution = trainingPowerSelection?.knnRejectedOutOfDistribution ?: false,
@@ -8239,6 +8248,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
             normalized == "aim_and_shot_success" ||
             normalized == "aim_and_shot_failed" ||
             normalized == "geometry_aim_shot_success" ||
+            normalized == "geometry_aim_ghost_center_shot_success" ||
             normalized == "geometry_aim_preserve_current_shot_success" ||
             normalized == "geometry_aim_line_click_shot_success" ||
             normalized == "geometry_aim_tap_only_residual_corrected_shot_success" ||
@@ -8399,12 +8409,12 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
             "finish" -> ActionResult(false, "finish", "模型请求结束本轮游玩")
             "askhuman", "ask_human" -> ActionResult(false, "ask_human", "模型请求人工处理")
             "powershot", "power_shot" -> {
-                if (isSingleBallTrainingMode(decision)) {
+                if (isTrainingGhostBallCenterTapMode(decision)) {
                     ActionResult(
                         performed = false,
-                        status = "single_ball_training_blind_power_shot_blocked",
-                        detail = "single-ball training only shoots from the exact ghost-ball center tap path; ignored standalone full-power fallback",
-                        coordinates = mapOf("singleBallTrainingMode" to true),
+                        status = "training_ghost_center_blind_power_shot_blocked",
+                        detail = "training challenge only shoots from the exact ghost-ball center tap path; ignored standalone full-power fallback",
+                        coordinates = mapOf("trainingGhostBallCenterTapOnly" to true),
                     )
                 } else if (tapOnlyAim && readBooleanField(decision, "trainingKeepCurrentDirectionFullPower", "training_keep_current_direction_full_power") == true) {
                     executeTrainingArenaCurrentTargetFullPowerShot(service, decision, imageWidth, imageHeight, screenW, screenH)
@@ -8474,12 +8484,12 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         screenW: Int,
         screenH: Int,
     ): ActionResult {
-        if (isSingleBallTrainingMode(decision)) {
+        if (isTrainingGhostBallCenterTapMode(decision)) {
             return ActionResult(
                 performed = false,
-                status = "single_ball_training_full_power_fallback_blocked",
-                detail = "single-ball training never restores the old direction for a full-power fallback; wait for a valid ghost-ball plan",
-                coordinates = mapOf("singleBallTrainingMode" to true),
+                status = "training_ghost_center_full_power_fallback_blocked",
+                detail = "training challenge never restores the old direction for a full-power fallback; wait for a valid ghost-ball plan",
+                coordinates = mapOf("trainingGhostBallCenterTapOnly" to true),
             )
         }
         val initialDirectionPreserved = readBooleanField(decision, "trainingInitialDirectionPreserved", "training_initial_direction_preserved") != false
@@ -9988,8 +9998,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         tapOnlyAim: Boolean,
     ): ActionResult {
         val trainingArenaGeometry = isTrainingArenaGameMode(decision)
-        val singleBallTrainingGhostTapMode = trainingArenaGeometry &&
-            readBooleanField(decision, "singleBallTrainingMode", "single_ball_training_mode") == true
+        val singleBallTrainingGhostTapMode = isTrainingGhostBallCenterTapMode(decision)
         val plannedCueBallScreen = if (singleBallTrainingGhostTapMode) {
             readScreenPixelPoint(decision, screenW, screenH, "plannedCueBallCenterScreen", "planned_cue_ball_center_screen")
         } else {
@@ -10131,7 +10140,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         val trainingFixedShotPower = decision.get("trainingFixedShotPower")
             ?.asDoubleSafe()
             ?.takeIf { it in 0.05..1.0 }
-        val trainingPowerSelection = if (trainingArenaGeometry) {
+        val trainingPowerSelection = if (trainingArenaGeometry && !singleBallTrainingGhostTapMode) {
             trainingTargetedPowerSelection(
                 policy = fastShotPolicy,
                 cutAngleDeg = cutAngleDeg,
@@ -10144,8 +10153,12 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         } else {
             null
         }
-        val shotPower = trainingPowerSelection?.power
+        val shotPower = if (singleBallTrainingGhostTapMode) {
+            SINGLE_BALL_GHOST_CENTER_FIXED_POWER
+        } else {
+            trainingPowerSelection?.power
             ?: geometryAimShotPower(cutAngleDeg, cueToGhostDistance, pocketDistance, screenW)
+        }
         if (trainingPowerSelection != null) {
             decision.addProperty("trainingPowerPolicyApplied", trainingPowerSelection.usesKnnPrediction)
             decision.addProperty("trainingPowerPolicyValue", roundMetric(shotPower))
@@ -10155,6 +10168,12 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
             decision.addProperty("trainingPowerKnnRejectedOutOfDistribution", trainingPowerSelection.knnRejectedOutOfDistribution)
             decision.addProperty("trainingPowerFallbackReason", trainingPowerSelection.fallbackReason ?: "none")
             decision.addProperty("trainingPowerLongRoutePowerFloorApplied", trainingPowerSelection.longRoutePowerFloorApplied)
+        } else if (singleBallTrainingGhostTapMode) {
+            decision.addProperty("trainingPowerPolicyApplied", false)
+            decision.addProperty("trainingPowerPolicyValue", roundMetric(shotPower))
+            decision.addProperty("trainingPowerSource", "single_ball_prediction_fixed_power")
+            decision.addProperty("trainingPowerFallbackReason", "fixed_single_ball_prediction_power")
+            decision.addProperty("trainingPowerLongRoutePowerFloorApplied", false)
         }
         val referenceMap = geometryReferenceMap(
             cueBall,
@@ -10173,7 +10192,14 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 put("trainingPowerPolicyNeighborCount", trainingPowerSelection?.prediction?.neighborCount)
                 put("trainingPowerPolicyNearestDistance", trainingPowerSelection?.prediction?.nearestDistance?.let { roundMetric(it, 4) })
                 put("trainingPowerPolicyModelKey", trainingPowerSelection?.prediction?.modelKey)
-                put("trainingPowerSource", trainingPowerSelection?.source ?: "geometry_heuristic")
+                put(
+                    "trainingPowerSource",
+                    if (singleBallTrainingGhostTapMode) {
+                        "single_ball_prediction_fixed_power"
+                    } else {
+                        trainingPowerSelection?.source ?: "geometry_heuristic"
+                    },
+                )
                 put("trainingPowerKnnRejectedOutOfDistribution", trainingPowerSelection?.knnRejectedOutOfDistribution ?: false)
                 put("trainingPowerFallbackReason", trainingPowerSelection?.fallbackReason)
                 put("trainingPowerLongRoutePowerFloorApplied", trainingPowerSelection?.longRoutePowerFloorApplied ?: false)
@@ -10251,7 +10277,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
                 } else {
                     "geometry_aim_ghost_center_shot_failed"
                 },
-                detail = "single-ball training retained the collision-geometry target line, applied target-response compensation=${roundMetric(plannedTargetResponseCompensationDeg)}deg to derive the effective ghost-ball centre $ghostBall, then clicked it once and shot with power=$shotPower | ${shot.detail}",
+                detail = "training challenge retained the collision-geometry target line, applied target-response compensation=${roundMetric(plannedTargetResponseCompensationDeg)}deg to derive the effective ghost-ball centre $ghostBall, then clicked it once and shot with power=$shotPower | ${shot.detail}",
                 coordinates = mapOf(
                     "geometry" to referenceMap,
                     "aimControlMode" to "ghost_ball_center_tap_once",
@@ -14067,6 +14093,10 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         isTrainingArenaGameMode(decision) &&
             readBooleanField(decision, "singleBallTrainingMode", "single_ball_training_mode") == true
 
+    private fun isTrainingGhostBallCenterTapMode(decision: JsonObject): Boolean =
+        isTrainingArenaGameMode(decision) &&
+            readBooleanField(decision, "trainingGhostBallCenterTapOnly", "training_ghost_ball_center_tap_only") == true
+
     private fun isSharedPottingGameMode(decision: JsonObject): Boolean =
         isRankedGameMode(decision) || isTrainingArenaGameMode(decision)
 
@@ -14970,6 +15000,7 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         enableSpinControl: Boolean,
         strictAimConfirmation: Boolean,
         localAimScan: Boolean,
+        pureLlmFullControl: Boolean,
         challengeMode: Boolean,
         stopOnChallengeMiss: Boolean,
         challengeTargetBalls: Int,
@@ -14980,6 +15011,16 @@ JSON 必带 screenState,action,confidence；能看到球桌时带 tableObjectBal
         fastVlmMode: Boolean,
         llmSelectShotCandidate: Boolean,
     ): String = buildString {
+        if (pureLlmFullControl) {
+            appendLine("Current Super Billiards Master screenshot. Return the next action only.")
+            appendLine("Image=${imageWidth}x${imageHeight}. JSON must use exactly one allowed action schema:")
+            appendLine("wait/finish: screenState,action")
+            appendLine("tap: screenState,action,target:{x,y}")
+            appendLine("powerShot: screenState,action,power")
+            appendLine("aimAndShot: screenState,action,target:{fromX,fromY,toX,toY},power")
+            appendLine("No extra fields. Never use localAimScan, aimDrag, setSpin, drag, shotCandidates, ball counts, target/pocket names, geometry points, confidence, reason, or training data.")
+            return@buildString
+        }
         if (fastVlmMode) {
             appendLine("You control Douyin mini game Super Billiards Master. Return JSON only.")
             appendLine("step=$step/$maxStepsLabel image=${imageWidth}x${imageHeight} misses=$missCount/$maxMisses targetBalls=$challengeTargetBalls shots=$challengeShotAttemptCount continuedAfterShot=$challengeContinuedAfterShotCount")

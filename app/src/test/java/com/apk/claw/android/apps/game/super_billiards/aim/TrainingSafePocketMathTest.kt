@@ -66,6 +66,37 @@ class TrainingSafePocketMathTest {
     }
 
     @Test
+    fun directsSingleBallMiddlePocketPredictionAtPhysicalPocketCenter() {
+        val targetBall = TrainingSafePocketMath.Point(1364.0, 746.0)
+        val targetPocket = TrainingSafePocketMath.Point(1193.0, 921.0)
+        val ballRadiusPx = 19.8
+        val tableBounds = TrainingSafePocketMath.Bounds(
+            left = 508.0,
+            top = 250.0,
+            right = 1878.0,
+            bottom = 921.0,
+        )
+        val compensationDeg = TrainingSafePocketMath.directPredictionResponseCompensationDegrees(
+            targetBall = targetBall,
+            targetPocket = targetPocket,
+            tableBounds = tableBounds,
+            ballRadiusPx = ballRadiusPx,
+            absoluteMiddlePocketCompensationDegrees = 7.0,
+        )
+        val ghostBall = TrainingSafePocketMath.directPredictionGhostBall(
+            targetBall = targetBall,
+            targetAimPoint = targetPocket,
+            ballRadiusPx = ballRadiusPx,
+            targetResponseCompensationDegrees = compensationDeg,
+        )
+
+        assertEquals(7.0, compensationDeg, 1e-6)
+        assertNotNull(ghostBall)
+        assertEquals(1394.921, ghostBall!!.x, 1e-3)
+        assertEquals(721.261, ghostBall.y, 1e-3)
+    }
+
+    @Test
     fun precompensatesBottomMiddleGhostForObservedTargetResponse() {
         val targetBall = TrainingSafePocketMath.Point(1358.0, 737.0)
         val targetPocket = TrainingSafePocketMath.Point(1193.0, 921.0)
@@ -81,7 +112,7 @@ class TrainingSafePocketMathTest {
             targetPocket = targetPocket,
             tableBounds = tableBounds,
             ballRadiusPx = ballRadiusPx,
-            absoluteMiddlePocketCompensationDegrees = 14.0,
+            absoluteMiddlePocketCompensationDegrees = 7.0,
         )
         val effectiveGhost = TrainingSafePocketMath.directPredictionGhostBall(
             targetBall = targetBall,
@@ -90,10 +121,10 @@ class TrainingSafePocketMathTest {
             targetResponseCompensationDegrees = compensationDeg,
         )
 
-        assertEquals(14.0, compensationDeg, 1e-6)
+        assertEquals(7.0, compensationDeg, 1e-6)
         assertNotNull(effectiveGhost)
-        assertEquals(1388.509, effectiveGhost!!.x, 1e-3)
-        assertEquals(718.762, effectiveGhost.y, 1e-3)
+        assertEquals(1386.059, effectiveGhost!!.x, 1e-3)
+        assertEquals(715.180, effectiveGhost.y, 1e-3)
     }
 
     @Test

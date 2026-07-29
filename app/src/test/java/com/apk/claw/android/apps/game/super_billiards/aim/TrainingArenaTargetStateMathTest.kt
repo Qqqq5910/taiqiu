@@ -234,6 +234,62 @@ class TrainingArenaTargetStateMathTest {
     }
 
     @Test
+    fun singleBallTrainingAcceptsObservedOnePointThreeThreeRadiusTarget() {
+        val review = TrainingArenaTargetStateMath.reviewStableTargets(
+            rawVisualTargetCount = 3,
+            hudTargetCount = 1,
+            targets = listOf(
+                target("undersized_overlay", 1856.0, 621.0, 9.35, aspect = 1.20, fill = 0.533),
+                target("red_object_ball", 1361.0, 746.0, 18.71, aspect = 1.091, fill = 0.636),
+                target("uncountable_projection", 594.0, 680.0, 12.47, countable = false, fill = 0.375),
+            ),
+        )
+
+        assertEquals(14.03, review.robustRadiusPx!!, 1e-3)
+        assertTrue("red_object_ball" in review.stableTargetIds)
+        assertFalse("undersized_overlay" in review.stableTargetIds)
+        assertEquals(
+            "radius_below_stable_band",
+            review.rejectedTargets.single { it.id == "undersized_overlay" }.reason,
+        )
+    }
+
+    @Test
+    fun singleBallTrainingAcceptsObservedOnePointFourSevenRadiusTarget() {
+        val review = TrainingArenaTargetStateMath.reviewStableTargets(
+            rawVisualTargetCount = 3,
+            hudTargetCount = 1,
+            targets = listOf(
+                target("undersized_overlay", 1760.0, 687.0, 7.79, aspect = 1.25, fill = 0.80),
+                target("red_object_ball", 872.0, 499.0, 21.83, aspect = 1.167, fill = 0.589),
+                target("uncountable_prediction", 390.0, 474.0, 15.59, countable = false, fill = 0.267),
+            ),
+        )
+
+        assertEquals(14.81, review.robustRadiusPx!!, 1e-3)
+        assertTrue("red_object_ball" in review.stableTargetIds)
+        assertFalse("undersized_overlay" in review.stableTargetIds)
+    }
+
+    @Test
+    fun twoBallTrainingAcceptsGuideAttachedOnePointFourSevenRadiusTarget() {
+        val review = TrainingArenaTargetStateMath.reviewStableTargets(
+            rawVisualTargetCount = 4,
+            hudTargetCount = 2,
+            targets = listOf(
+                target("red_object_ball", 872.0, 499.0, 21.83, aspect = 1.167, fill = 0.589),
+                target("yellow_object_ball", 1190.0, 730.0, 14.81, aspect = 1.10, fill = 0.63),
+                target("undersized_overlay", 1760.0, 687.0, 7.79, aspect = 1.25, fill = 0.80),
+                target("uncountable_prediction", 390.0, 474.0, 15.59, countable = false, fill = 0.267),
+            ),
+        )
+
+        assertTrue("red_object_ball" in review.stableTargetIds)
+        assertTrue("yellow_object_ball" in review.stableTargetIds)
+        assertFalse("undersized_overlay" in review.stableTargetIds)
+    }
+
+    @Test
     fun currentGuideCanRecoverRealTargetFromPredictionLineRadiusDistortion() {
         val targets = listOf(
             target("real_1", 500.0, 400.0, 23.38),
