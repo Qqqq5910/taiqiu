@@ -1,0 +1,15 @@
+{
+  "kotlin.languageServer.enabled": false,
+  "kotlin.indexing.enabled": false,
+  "kotlin.java.home": "D:\\installDir\\Java\\jdk-17.0.17",
+  "kotlin.compiler.jvm.target": "17",
+  "kotlin.completion.snippets.enabled": true,
+  "java.import.gradle.java.home": "D:\\installDir\\Java\\jdk-17.0.17",
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "terminal.integrated.env.windows": {
+    "JAVA_HOME": "D:\\installDir\\Java\\jdk-17.0.17",
+    "ORG_GRADLE_JAVA_HOME": "D:\\installDir\\Java\\jdk-17.0.17",
+    "ANDROID_HOME": "C:\\Users\\Administrator\\AppData\\Local\\Android\\Sdk",
+    "ANDROID_SDK_ROOT": "C:\\Users\\Administrator\\AppData\\Local\\Android\\Sdk"
+  }
+}

@@ -1,0 +1,3074 @@
+{
+  "schema_version": 1,
+  "source": "work\\super_billiards_dataset\\trainable_shots.jsonl",
+  "rows": 378,
+  "min_confidence": 0.55,
+  "label_counts": {
+    "bad": 295,
+    "good": 83
+  },
+  "outcome_counts": {
+    "foul": 16,
+    "miss": 278,
+    "success": 84
+  },
+  "direction_gate_summary": {
+    "rows": 304,
+    "label_counts": {
+      "aim_required": 282,
+      "keep_current_direction": 22
+    }
+  },
+  "shot_ranker_summary": {
+    "rows": 1299,
+    "label_counts": {
+      "bad": 1122,
+      "good": 177
+    },
+    "status": "trained"
+  },
+  "runtime_geometry_gate": {
+    "enabled": true,
+    "reason": "enabled",
+    "candidate_rows": 1299,
+    "label_counts": {
+      "bad": 1122,
+      "good": 177
+    },
+    "requirements": {
+      "min_rows": 240,
+      "min_good_rows": 40,
+      "min_precision": 0.72,
+      "min_selected": 20
+    },
+    "selected_threshold": {
+      "threshold": 0.74,
+      "selected": 97,
+      "true_good": 88,
+      "false_good": 9,
+      "precision": 0.9072
+    },
+    "min_rank_confidence": 0.74,
+    "min_local_score": 0.62,
+    "max_cut_angle_deg": 26.0,
+    "backtest": {
+      "evaluated": 1299,
+      "confusion": {
+        "bad->bad": 1070,
+        "bad->good": 52,
+        "good->bad": 52,
+        "good->good": 125
+      },
+      "score_mode": "runtime_mixed_candidate_rank_score",
+      "score_weights": {
+        "local_score": 0.85,
+        "model_good_probability": 0.15
+      },
+      "execution_filter": {
+        "min_local_score": 0.62,
+        "max_cut_angle_deg": 26.0,
+        "exclude_path_blocked": true,
+        "exclude_reject_reason": true
+      },
+      "execution_filter_counts": {
+        "fail": 1091,
+        "pass": 208
+      },
+      "thresholds": [
+        {
+          "threshold": 0.55,
+          "selected": 208,
+          "true_good": 145,
+          "false_good": 63,
+          "precision": 0.6971
+        },
+        {
+          "threshold": 0.6,
+          "selected": 198,
+          "true_good": 141,
+          "false_good": 57,
+          "precision": 0.7121
+        },
+        {
+          "threshold": 0.66,
+          "selected": 153,
+          "true_good": 121,
+          "false_good": 32,
+          "precision": 0.7908
+        },
+        {
+          "threshold": 0.7,
+          "selected": 116,
+          "true_good": 102,
+          "false_good": 14,
+          "precision": 0.8793
+        },
+        {
+          "threshold": 0.72,
+          "selected": 111,
+          "true_good": 100,
+          "false_good": 11,
+          "precision": 0.9009
+        },
+        {
+          "threshold": 0.74,
+          "selected": 97,
+          "true_good": 88,
+          "false_good": 9,
+          "precision": 0.9072
+        },
+        {
+          "threshold": 0.76,
+          "selected": 80,
+          "true_good": 71,
+          "false_good": 9,
+          "precision": 0.8875
+        },
+        {
+          "threshold": 0.78,
+          "selected": 59,
+          "true_good": 50,
+          "false_good": 9,
+          "precision": 0.8475
+        },
+        {
+          "threshold": 0.8,
+          "selected": 39,
+          "true_good": 34,
+          "false_good": 5,
+          "precision": 0.8718
+        },
+        {
+          "threshold": 0.82,
+          "selected": 26,
+          "true_good": 22,
+          "false_good": 4,
+          "precision": 0.8462
+        },
+        {
+          "threshold": 0.84,
+          "selected": 16,
+          "true_good": 12,
+          "false_good": 4,
+          "precision": 0.75
+        },
+        {
+          "threshold": 0.86,
+          "selected": 2,
+          "true_good": 2,
+          "false_good": 0,
+          "precision": 1.0
+        },
+        {
+          "threshold": 0.88,
+          "selected": 0,
+          "true_good": 0,
+          "false_good": 0,
+          "precision": null
+        },
+        {
+          "threshold": 0.9,
+          "selected": 0,
+          "true_good": 0,
+          "false_good": 0,
+          "precision": null
+        }
+      ],
+      "model_confidence_thresholds": [
+        {
+          "threshold": 0.55,
+          "selected": 157,
+          "true_good": 121,
+          "false_good": 36,
+          "precision": 0.7707
+        },
+        {
+          "threshold": 0.6,
+          "selected": 139,
+          "true_good": 114,
+          "false_good": 25,
+          "precision": 0.8201
+        },
+        {
+          "threshold": 0.66,
+          "selected": 123,
+          "true_good": 105,
+          "false_good": 18,
+          "precision": 0.8537
+        },
+        {
+          "threshold": 0.7,
+          "selected": 119,
+          "true_good": 101,
+          "false_good": 18,
+          "precision": 0.8487
+        },
+        {
+          "threshold": 0.72,
+          "selected": 110,
+          "true_good": 92,
+          "false_good": 18,
+          "precision": 0.8364
+        },
+        {
+          "threshold": 0.74,
+          "selected": 102,
+          "true_good": 85,
+          "false_good": 17,
+          "precision": 0.8333
+        },
+        {
+          "threshold": 0.76,
+          "selected": 100,
+          "true_good": 83,
+          "false_good": 17,
+          "precision": 0.83
+        },
+        {
+          "threshold": 0.78,
+          "selected": 93,
+          "true_good": 76,
+          "false_good": 17,
+          "precision": 0.8172
+        },
+        {
+          "threshold": 0.8,
+          "selected": 91,
+          "true_good": 74,
+          "false_good": 17,
+          "precision": 0.8132
+        },
+        {
+          "threshold": 0.82,
+          "selected": 81,
+          "true_good": 65,
+          "false_good": 16,
+          "precision": 0.8025
+        },
+        {
+          "threshold": 0.84,
+          "selected": 78,
+          "true_good": 65,
+          "false_good": 13,
+          "precision": 0.8333
+        },
+        {
+          "threshold": 0.86,
+          "selected": 73,
+          "true_good": 63,
+          "false_good": 10,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.88,
+          "selected": 42,
+          "true_good": 35,
+          "false_good": 7,
+          "precision": 0.8333
+        },
+        {
+          "threshold": 0.9,
+          "selected": 39,
+          "true_good": 32,
+          "false_good": 7,
+          "precision": 0.8205
+        }
+      ]
+    }
+  },
+  "aim_control_knn": {
+    "type": "knn_delta_angle_regressor",
+    "status": "ready",
+    "k": 5,
+    "rows": 30,
+    "feature_space": [
+      "aim_to_ghost_error_deg",
+      "target_prediction_error_deg",
+      "target_prediction_available",
+      "cue_to_target_angle_deg",
+      "target_to_pocket_angle_deg",
+      "signed_cut_angle_deg",
+      "cut_angle_deg",
+      "cue_target_distance_norm",
+      "cue_ghost_distance_norm",
+      "target_pocket_distance_norm",
+      "cue_target_to_target_pocket_ratio",
+      "cue_ghost_to_target_pocket_ratio"
+    ],
+    "feature_weights": {
+      "aim_to_ghost_error_deg": 2.0,
+      "target_prediction_error_deg": 1.4,
+      "target_prediction_available": 0.25,
+      "cue_to_target_angle_deg": 1.0,
+      "target_to_pocket_angle_deg": 1.0,
+      "signed_cut_angle_deg": 1.2,
+      "cut_angle_deg": 0.8,
+      "cue_target_distance_norm": 0.7,
+      "cue_ghost_distance_norm": 0.8,
+      "target_pocket_distance_norm": 0.7,
+      "cue_target_to_target_pocket_ratio": 0.5,
+      "cue_ghost_to_target_pocket_ratio": 0.5
+    },
+    "distance_metric": "weighted_geometry_with_circular_angle_difference",
+    "output": "delta_angle_deg",
+    "input": "relative geometry plus current signed aim/prediction error",
+    "angle_convention": "screen_atan2_deg_positive_clockwise_range_-180_to_180",
+    "calibration_boundary": "convert predicted delta_angle_deg to touch drag outside this model",
+    "delta_angle_deg_summary": {
+      "count": 30,
+      "nonzero_count": 25,
+      "median": 0.145,
+      "min": -17.54,
+      "max": 5.51
+    },
+    "nonzero_delta_angle_records": 25,
+    "control_mode_counts": {
+      "unknown": 30
+    },
+    "label_source_counts": {
+      "labels.correct_delta_angle_deg": 30
+    },
+    "final_angle_error_deg_summary": {
+      "count": 30,
+      "median": 0.0,
+      "max": 2.5
+    },
+    "augmentation_plan": {
+      "mirror_lr": "flip point x, flip angle signs, swap left/right pockets",
+      "mirror_ud": "flip point y, flip angle signs when screen convention changes accordingly",
+      "translation": "already normalized by relative geometry; do not store absolute drag endpoints as features"
+    },
+    "records": [
+      {
+        "source_session": "20260724_173327",
+        "source_step": 3,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.0,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -11.3,
+          "target_to_pocket_angle_deg": -35.29,
+          "signed_cut_angle_deg": 25.68,
+          "cut_angle_deg": 25.68,
+          "cue_target_distance_norm": 0.709,
+          "cue_ghost_distance_norm": 0.666,
+          "target_pocket_distance_norm": 0.336,
+          "cue_target_to_target_pocket_ratio": 2.1085,
+          "cue_ghost_to_target_pocket_ratio": 1.9798
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3579,
+            0.5407
+          ],
+          "target_ball": [
+            0.6718,
+            0.4019
+          ],
+          "pocket": [
+            0.7939,
+            0.2019
+          ],
+          "safe_pocket": [
+            0.7805,
+            0.2315
+          ],
+          "ghost_ball": [
+            0.6543,
+            0.4296
+          ]
+        }
+      },
+      {
+        "source_session": "20260724_202902",
+        "source_step": 5,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.0,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -133.31,
+          "target_to_pocket_angle_deg": -121.11,
+          "signed_cut_angle_deg": -14.21,
+          "cut_angle_deg": 14.21,
+          "cue_target_distance_norm": 0.266,
+          "cue_ghost_distance_norm": 0.229,
+          "target_pocket_distance_norm": 0.203,
+          "cue_target_to_target_pocket_ratio": 1.3104,
+          "cue_ghost_to_target_pocket_ratio": 1.1292
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.6242,
+            0.5639
+          ],
+          "target_ball": [
+            0.5418,
+            0.3704
+          ],
+          "pocket": [
+            0.4992,
+            0.1907
+          ],
+          "safe_pocket": [
+            0.4992,
+            0.2139
+          ],
+          "ghost_ball": [
+            0.5506,
+            0.4028
+          ]
+        }
+      },
+      {
+        "source_session": "20260724_213214",
+        "source_step": 7,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.0,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 0.25,
+          "target_to_pocket_angle_deg": -10.18,
+          "signed_cut_angle_deg": 11.16,
+          "cut_angle_deg": 11.16,
+          "cue_target_distance_norm": 0.633,
+          "cue_ghost_distance_norm": 0.594,
+          "target_pocket_distance_norm": 0.443,
+          "cue_target_to_target_pocket_ratio": 1.4283,
+          "cue_ghost_to_target_pocket_ratio": 1.3387
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3399,
+            0.2861
+          ],
+          "target_ball": [
+            0.6258,
+            0.2889
+          ],
+          "pocket": [
+            0.8211,
+            0.1907
+          ],
+          "safe_pocket": [
+            0.8098,
+            0.2157
+          ],
+          "ghost_ball": [
+            0.6079,
+            0.2963
+          ]
+        }
+      },
+      {
+        "source_session": "20260724_215944",
+        "source_step": 11,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 2.0,
+        "coarse_delta_angle_deg": 2.0,
+        "target_prediction_requested_delta_deg": null,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.5,
+        "features": {
+          "aim_to_ghost_error_deg": 2.0,
+          "target_prediction_error_deg": 2.0,
+          "target_prediction_available": 0.0,
+          "cue_to_target_angle_deg": -26.35,
+          "target_to_pocket_angle_deg": -36.94,
+          "signed_cut_angle_deg": 11.48,
+          "cut_angle_deg": 11.48,
+          "cue_target_distance_norm": 0.442,
+          "cue_ghost_distance_norm": 0.411,
+          "target_pocket_distance_norm": 0.452,
+          "cue_target_to_target_pocket_ratio": 0.9775,
+          "cue_ghost_to_target_pocket_ratio": 0.909
+        },
+        "calibration_sample_count": 2,
+        "points_norm": {
+          "cue_ball": [
+            0.4799,
+            0.662
+          ],
+          "target_ball": [
+            0.6589,
+            0.4657
+          ],
+          "pocket": [
+            0.8211,
+            0.1907
+          ],
+          "safe_pocket": [
+            0.8123,
+            0.2102
+          ],
+          "ghost_ball": [
+            0.6476,
+            0.4852
+          ]
+        }
+      },
+      {
+        "source_session": "20260724_230517",
+        "source_step": 6,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -2.5,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": -2.5,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 2.5,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": -2.5,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -8.51,
+          "target_to_pocket_angle_deg": -9.03,
+          "signed_cut_angle_deg": 0.81,
+          "cut_angle_deg": 0.81,
+          "cue_target_distance_norm": 0.119,
+          "cue_ghost_distance_norm": 0.084,
+          "target_pocket_distance_norm": 0.529,
+          "cue_target_to_target_pocket_ratio": 0.2249,
+          "cue_ghost_to_target_pocket_ratio": 0.1592
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.212,
+            0.312
+          ],
+          "target_ball": [
+            0.2651,
+            0.2944
+          ],
+          "pocket": [
+            0.4992,
+            0.1907
+          ],
+          "safe_pocket": [
+            0.4992,
+            0.212
+          ],
+          "ghost_ball": [
+            0.2496,
+            0.3
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_001639",
+        "source_step": 3,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 2.36,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 126.38,
+          "target_to_pocket_angle_deg": 153.69,
+          "signed_cut_angle_deg": -31.99,
+          "cut_angle_deg": 31.99,
+          "cue_target_distance_norm": 0.24,
+          "cue_ghost_distance_norm": 0.208,
+          "target_pocket_distance_norm": 0.215,
+          "cue_target_to_target_pocket_ratio": 1.1174,
+          "cue_ghost_to_target_pocket_ratio": 0.9663
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3612,
+            0.5546
+          ],
+          "target_ball": [
+            0.2968,
+            0.7481
+          ],
+          "pocket": [
+            0.212,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.3119,
+            0.7315
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_001639",
+        "source_step": 7,
+        "outcome": "foul",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -0.88,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 1.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 1.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 1.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 97.67,
+          "target_to_pocket_angle_deg": 80.08,
+          "signed_cut_angle_deg": 19.95,
+          "cut_angle_deg": 19.95,
+          "cue_target_distance_norm": 0.312,
+          "cue_ghost_distance_norm": 0.276,
+          "target_pocket_distance_norm": 0.308,
+          "cue_target_to_target_pocket_ratio": 1.0143,
+          "cue_ghost_to_target_pocket_ratio": 0.8986
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.4958,
+            0.2398
+          ],
+          "target_ball": [
+            0.477,
+            0.5491
+          ],
+          "pocket": [
+            0.4992,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.4992,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.4741,
+            0.512
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_001639",
+        "source_step": 12,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.1,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -5.91,
+          "target_to_pocket_angle_deg": 10.18,
+          "signed_cut_angle_deg": -16.96,
+          "cut_angle_deg": 16.96,
+          "cue_target_distance_norm": 0.702,
+          "cue_ghost_distance_norm": 0.666,
+          "target_pocket_distance_norm": 0.468,
+          "cue_target_to_target_pocket_ratio": 1.5013,
+          "cue_ghost_to_target_pocket_ratio": 1.4241
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.2638,
+            0.8269
+          ],
+          "target_ball": [
+            0.579,
+            0.7546
+          ],
+          "pocket": [
+            0.7851,
+            0.8556
+          ],
+          "safe_pocket": [
+            0.7747,
+            0.8324
+          ],
+          "ghost_ball": [
+            0.5623,
+            0.7481
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_001639",
+        "source_step": 30,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 1.6,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -144.89,
+          "target_to_pocket_angle_deg": -175.11,
+          "signed_cut_angle_deg": 32.87,
+          "cut_angle_deg": 32.87,
+          "cue_target_distance_norm": 0.477,
+          "cue_ghost_distance_norm": 0.442,
+          "target_pocket_distance_norm": 0.527,
+          "cue_target_to_target_pocket_ratio": 0.9034,
+          "cue_ghost_to_target_pocket_ratio": 0.837
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.6242,
+            0.5722
+          ],
+          "target_ball": [
+            0.4482,
+            0.2981
+          ],
+          "pocket": [
+            0.212,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.2232,
+            0.2556
+          ],
+          "ghost_ball": [
+            0.4666,
+            0.3019
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_065334",
+        "source_step": 15,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -0.82,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 132.37,
+          "target_to_pocket_angle_deg": 144.65,
+          "signed_cut_angle_deg": -13.3,
+          "cut_angle_deg": 13.3,
+          "cue_target_distance_norm": 0.5,
+          "cue_ghost_distance_norm": 0.463,
+          "target_pocket_distance_norm": 0.343,
+          "cue_target_to_target_pocket_ratio": 1.4598,
+          "cue_ghost_to_target_pocket_ratio": 1.3502
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.7722,
+            0.2694
+          ],
+          "target_ball": [
+            0.62,
+            0.6389
+          ],
+          "pocket": [
+            0.4992,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.4992,
+            0.8287
+          ],
+          "ghost_ball": [
+            0.6342,
+            0.6167
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_065334",
+        "source_step": 26,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 4.39,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -25.0,
+          "target_to_pocket_angle_deg": -23.75,
+          "signed_cut_angle_deg": -1.36,
+          "cut_angle_deg": 1.36,
+          "cue_target_distance_norm": 0.576,
+          "cue_ghost_distance_norm": 0.539,
+          "target_pocket_distance_norm": 0.132,
+          "cue_target_to_target_pocket_ratio": 4.3585,
+          "cue_ghost_to_target_pocket_ratio": 4.0763
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.4971,
+            0.538
+          ],
+          "target_ball": [
+            0.7329,
+            0.2944
+          ],
+          "pocket": [
+            0.7851,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.7747,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.7174,
+            0.3093
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_071534",
+        "source_step": 27,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.2,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.5,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.5,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.5,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -159.29,
+          "target_to_pocket_angle_deg": -146.63,
+          "signed_cut_angle_deg": -13.44,
+          "cut_angle_deg": 13.44,
+          "cue_target_distance_norm": 0.621,
+          "cue_ghost_distance_norm": 0.584,
+          "target_pocket_distance_norm": 0.532,
+          "cue_target_to_target_pocket_ratio": 1.1664,
+          "cue_ghost_to_target_pocket_ratio": 1.0976
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.6731,
+            0.7481
+          ],
+          "target_ball": [
+            0.411,
+            0.5287
+          ],
+          "pocket": [
+            0.212,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.4252,
+            0.5491
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_073124",
+        "source_step": 3,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 1.28,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 2.5,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 2.5,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 2.5,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 128.01,
+          "target_to_pocket_angle_deg": 151.98,
+          "signed_cut_angle_deg": -28.22,
+          "cut_angle_deg": 28.22,
+          "cue_target_distance_norm": 0.242,
+          "cue_ghost_distance_norm": 0.208,
+          "target_pocket_distance_norm": 0.211,
+          "cue_target_to_target_pocket_ratio": 1.148,
+          "cue_ghost_to_target_pocket_ratio": 0.9876
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3612,
+            0.5546
+          ],
+          "target_ball": [
+            0.2939,
+            0.7454
+          ],
+          "pocket": [
+            0.212,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.3089,
+            0.7278
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_073124",
+        "source_step": 7,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.13,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -146.88,
+          "target_to_pocket_angle_deg": -155.68,
+          "signed_cut_angle_deg": 10.08,
+          "cut_angle_deg": 10.08,
+          "cue_target_distance_norm": 0.286,
+          "cue_ghost_distance_norm": 0.249,
+          "target_pocket_distance_norm": 0.348,
+          "cue_target_to_target_pocket_ratio": 0.8232,
+          "cue_ghost_to_target_pocket_ratio": 0.7162
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.4611,
+            0.5407
+          ],
+          "target_ball": [
+            0.3528,
+            0.3843
+          ],
+          "pocket": [
+            0.212,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.3683,
+            0.4
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_073124",
+        "source_step": 23,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -17.54,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": -0.5,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.5,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": -0.5,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -22.15,
+          "target_to_pocket_angle_deg": -33.53,
+          "signed_cut_angle_deg": 13.23,
+          "cut_angle_deg": 13.23,
+          "cue_target_distance_norm": 0.253,
+          "cue_ghost_distance_norm": 0.216,
+          "target_pocket_distance_norm": 0.305,
+          "cue_target_to_target_pocket_ratio": 0.8282,
+          "cue_ghost_to_target_pocket_ratio": 0.7079
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.5661,
+            0.5
+          ],
+          "target_ball": [
+            0.6718,
+            0.4046
+          ],
+          "pocket": [
+            0.7851,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.7747,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.6576,
+            0.425
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_074734",
+        "source_step": 3,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 2.49,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 126.38,
+          "target_to_pocket_angle_deg": 153.69,
+          "signed_cut_angle_deg": -31.99,
+          "cut_angle_deg": 31.99,
+          "cue_target_distance_norm": 0.24,
+          "cue_ghost_distance_norm": 0.208,
+          "target_pocket_distance_norm": 0.215,
+          "cue_target_to_target_pocket_ratio": 1.1174,
+          "cue_ghost_to_target_pocket_ratio": 0.9663
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3612,
+            0.5546
+          ],
+          "target_ball": [
+            0.2968,
+            0.7481
+          ],
+          "pocket": [
+            0.212,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.3119,
+            0.7315
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_074734",
+        "source_step": 21,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 5.51,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -153.98,
+          "target_to_pocket_angle_deg": -155.85,
+          "signed_cut_angle_deg": 2.12,
+          "cut_angle_deg": 2.12,
+          "cue_target_distance_norm": 0.35,
+          "cue_ghost_distance_norm": 0.316,
+          "target_pocket_distance_norm": 0.352,
+          "cue_target_to_target_pocket_ratio": 0.9953,
+          "cue_ghost_to_target_pocket_ratio": 0.8976
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.4971,
+            0.538
+          ],
+          "target_ball": [
+            0.3549,
+            0.3843
+          ],
+          "pocket": [
+            0.212,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.2216,
+            0.2519
+          ],
+          "ghost_ball": [
+            0.3691,
+            0.3981
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_074734",
+        "source_step": 25,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -2.65,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 4.76,
+          "target_to_pocket_angle_deg": -6.51,
+          "signed_cut_angle_deg": 12.03,
+          "cut_angle_deg": 12.03,
+          "cue_target_distance_norm": 0.624,
+          "cue_ghost_distance_norm": 0.588,
+          "target_pocket_distance_norm": 0.467,
+          "cue_target_to_target_pocket_ratio": 1.3374,
+          "cue_ghost_to_target_pocket_ratio": 1.2592
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.296,
+            0.2519
+          ],
+          "target_ball": [
+            0.5769,
+            0.3037
+          ],
+          "pocket": [
+            0.7851,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.7747,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.5602,
+            0.3083
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_082441",
+        "source_step": 23,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 3.47,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 3.39,
+          "target_to_pocket_angle_deg": -6.23,
+          "signed_cut_angle_deg": 10.3,
+          "cut_angle_deg": 10.3,
+          "cue_target_distance_norm": 0.642,
+          "cue_ghost_distance_norm": 0.601,
+          "target_pocket_distance_norm": 0.464,
+          "cue_target_to_target_pocket_ratio": 1.3829,
+          "cue_ghost_to_target_pocket_ratio": 1.294
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.2889,
+            0.2657
+          ],
+          "target_ball": [
+            0.5782,
+            0.3037
+          ],
+          "pocket": [
+            0.7851,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.7734,
+            0.2565
+          ],
+          "ghost_ball": [
+            0.5594,
+            0.3083
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 3,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 2.49,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 126.78,
+          "target_to_pocket_angle_deg": 152.92,
+          "signed_cut_angle_deg": -30.81,
+          "cut_angle_deg": 30.81,
+          "cue_target_distance_norm": 0.238,
+          "cue_ghost_distance_norm": 0.206,
+          "target_pocket_distance_norm": 0.216,
+          "cue_target_to_target_pocket_ratio": 1.1001,
+          "cue_ghost_to_target_pocket_ratio": 0.9494
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3612,
+            0.5546
+          ],
+          "target_ball": [
+            0.2968,
+            0.7454
+          ],
+          "pocket": [
+            0.212,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.3119,
+            0.7287
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 7,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -0.89,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 97.96,
+          "target_to_pocket_angle_deg": 80.45,
+          "signed_cut_angle_deg": 20.0,
+          "cut_angle_deg": 20.0,
+          "cue_target_distance_norm": 0.301,
+          "cue_ghost_distance_norm": 0.266,
+          "target_pocket_distance_norm": 0.319,
+          "cue_target_to_target_pocket_ratio": 0.9449,
+          "cue_ghost_to_target_pocket_ratio": 0.8333
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.4958,
+            0.2398
+          ],
+          "target_ball": [
+            0.477,
+            0.538
+          ],
+          "pocket": [
+            0.4992,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.4992,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.4741,
+            0.5009
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 11,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.65,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -4.65,
+          "target_to_pocket_angle_deg": 10.18,
+          "signed_cut_angle_deg": -15.72,
+          "cut_angle_deg": 15.72,
+          "cue_target_distance_norm": 0.64,
+          "cue_ghost_distance_norm": 0.604,
+          "target_pocket_distance_norm": 0.468,
+          "cue_target_to_target_pocket_ratio": 1.3691,
+          "cue_ghost_to_target_pocket_ratio": 1.2914
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.291,
+            0.8037
+          ],
+          "target_ball": [
+            0.579,
+            0.7519
+          ],
+          "pocket": [
+            0.7851,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.7747,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.5623,
+            0.7454
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 18,
+        "outcome": "success",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 1.4,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -150.91,
+          "target_to_pocket_angle_deg": -154.82,
+          "signed_cut_angle_deg": 4.09,
+          "cut_angle_deg": 4.09,
+          "cue_target_distance_norm": 0.826,
+          "cue_ghost_distance_norm": 0.792,
+          "target_pocket_distance_norm": 0.353,
+          "cue_target_to_target_pocket_ratio": 2.3426,
+          "cue_ghost_to_target_pocket_ratio": 2.2442
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.6802,
+            0.7917
+          ],
+          "target_ball": [
+            0.3541,
+            0.3898
+          ],
+          "pocket": [
+            0.212,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.2216,
+            0.2519
+          ],
+          "ghost_ball": [
+            0.3683,
+            0.4046
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 25,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 1.69,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -19.83,
+          "target_to_pocket_angle_deg": -32.81,
+          "signed_cut_angle_deg": 14.37,
+          "cut_angle_deg": 14.37,
+          "cue_target_distance_norm": 0.409,
+          "cue_ghost_distance_norm": 0.372,
+          "target_pocket_distance_norm": 0.3,
+          "cue_target_to_target_pocket_ratio": 1.365,
+          "cue_ghost_to_target_pocket_ratio": 1.2397
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.4992,
+            0.538
+          ],
+          "target_ball": [
+            0.6731,
+            0.3991
+          ],
+          "pocket": [
+            0.7851,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.7742,
+            0.2546
+          ],
+          "ghost_ball": [
+            0.6584,
+            0.4204
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_085702",
+        "source_step": 8,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.16,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 97.88,
+          "target_to_pocket_angle_deg": 152.65,
+          "signed_cut_angle_deg": -60.97,
+          "cut_angle_deg": 60.97,
+          "cue_target_distance_norm": 0.304,
+          "cue_ghost_distance_norm": 0.283,
+          "target_pocket_distance_norm": 0.666,
+          "cue_target_to_target_pocket_ratio": 0.4561,
+          "cue_ghost_to_target_pocket_ratio": 0.4255
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.4958,
+            0.237
+          ],
+          "target_ball": [
+            0.477,
+            0.538
+          ],
+          "pocket": [
+            0.212,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.4921,
+            0.5204
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_085702",
+        "source_step": 12,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -6.66,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 30.17,
+          "target_to_pocket_angle_deg": 29.11,
+          "signed_cut_angle_deg": 1.23,
+          "cut_angle_deg": 1.23,
+          "cue_target_distance_norm": 0.138,
+          "cue_ghost_distance_norm": 0.101,
+          "target_pocket_distance_norm": 0.424,
+          "cue_target_to_target_pocket_ratio": 0.3261,
+          "cue_ghost_to_target_pocket_ratio": 0.238
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.5661,
+            0.5694
+          ],
+          "target_ball": [
+            0.62,
+            0.6389
+          ],
+          "pocket": [
+            0.7851,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.7747,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.6054,
+            0.6204
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_092609",
+        "source_step": 3,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.0,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": 126.78,
+          "target_to_pocket_angle_deg": 152.92,
+          "signed_cut_angle_deg": -30.81,
+          "cut_angle_deg": 30.81,
+          "cue_target_distance_norm": 0.238,
+          "cue_ghost_distance_norm": 0.206,
+          "target_pocket_distance_norm": 0.216,
+          "cue_target_to_target_pocket_ratio": 1.1001,
+          "cue_ghost_to_target_pocket_ratio": 0.9494
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3612,
+            0.5546
+          ],
+          "target_ball": [
+            0.2968,
+            0.7454
+          ],
+          "pocket": [
+            0.212,
+            0.8528
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.8296
+          ],
+          "ghost_ball": [
+            0.3119,
+            0.7287
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_092609",
+        "source_step": 11,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 1.18,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -133.17,
+          "target_to_pocket_angle_deg": -128.66,
+          "signed_cut_angle_deg": -5.1,
+          "cut_angle_deg": 5.1,
+          "cue_target_distance_norm": 0.369,
+          "cue_ghost_distance_norm": 0.332,
+          "target_pocket_distance_norm": 0.24,
+          "cue_target_to_target_pocket_ratio": 1.5389,
+          "cue_ghost_to_target_pocket_ratio": 1.383
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3951,
+            0.6852
+          ],
+          "target_ball": [
+            0.2809,
+            0.4157
+          ],
+          "pocket": [
+            0.212,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.2914,
+            0.4454
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_092609",
+        "source_step": 25,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": -0.4,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -178.68,
+          "target_to_pocket_angle_deg": -165.1,
+          "signed_cut_angle_deg": -14.04,
+          "cut_angle_deg": 14.04,
+          "cue_target_distance_norm": 1.088,
+          "cue_ghost_distance_norm": 1.052,
+          "target_pocket_distance_norm": 0.134,
+          "cue_target_to_target_pocket_ratio": 8.1352,
+          "cue_ghost_to_target_pocket_ratio": 7.864
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.7592,
+            0.3056
+          ],
+          "target_ball": [
+            0.268,
+            0.2806
+          ],
+          "pocket": [
+            0.212,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.2224,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.2843,
+            0.2898
+          ]
+        }
+      },
+      {
+        "source_session": "20260728_092609",
+        "source_step": 29,
+        "outcome": "miss",
+        "control_mode": "unknown",
+        "label_source": "labels.correct_delta_angle_deg",
+        "delta_angle_deg": 0.0,
+        "coarse_delta_angle_deg": 0.0,
+        "target_prediction_requested_delta_deg": 0.0,
+        "observed_angle_delta_deg": null,
+        "final_angle_error_deg": 0.0,
+        "features": {
+          "aim_to_ghost_error_deg": 0.0,
+          "target_prediction_error_deg": 0.0,
+          "target_prediction_available": 1.0,
+          "cue_to_target_angle_deg": -25.08,
+          "target_to_pocket_angle_deg": -20.89,
+          "signed_cut_angle_deg": -4.71,
+          "cut_angle_deg": 4.71,
+          "cue_target_distance_norm": 0.382,
+          "cue_ghost_distance_norm": 0.345,
+          "target_pocket_distance_norm": 0.671,
+          "cue_target_to_target_pocket_ratio": 0.5696,
+          "cue_ghost_to_target_pocket_ratio": 0.5139
+        },
+        "calibration_sample_count": 0,
+        "points_norm": {
+          "cue_ball": [
+            0.3478,
+            0.6444
+          ],
+          "target_ball": [
+            0.5042,
+            0.4824
+          ],
+          "pocket": [
+            0.7851,
+            0.2306
+          ],
+          "safe_pocket": [
+            0.7747,
+            0.2537
+          ],
+          "ghost_ball": [
+            0.4883,
+            0.4954
+          ]
+        }
+      }
+    ]
+  },
+  "leave_one_out": {
+    "evaluated": 378,
+    "accuracy": 0.6905,
+    "confusion": {
+      "bad->bad": 232,
+      "bad->good": 63,
+      "good->bad": 54,
+      "good->good": 29
+    }
+  },
+  "recommended_power": {
+    "power_only_or_break": {
+      "count": 17,
+      "median_power": 0.75,
+      "mean_power": 0.711
+    },
+    "ranked_unclear_target_shot": {
+      "count": 28,
+      "median_power": 1.0,
+      "mean_power": 1.0
+    },
+    "targeted_shot": {
+      "count": 37,
+      "median_power": 0.74,
+      "mean_power": 0.766
+    },
+    "unknown": {
+      "count": 1,
+      "median_power": 0.55,
+      "mean_power": 0.55
+    }
+  },
+  "model": {
+    "type": "categorical_naive_bayes",
+    "classes": [
+      "good",
+      "bad"
+    ],
+    "class_counts": {
+      "bad": 295,
+      "good": 83
+    },
+    "priors": {
+      "good": 0.22105263157894736,
+      "bad": 0.7789473684210526
+    },
+    "likelihoods": {
+      "good": {
+        "action": {
+          "localaimscan": 0.4235294117647059,
+          "powershot": 0.5764705882352941
+        },
+        "action_status": {
+          "geometry_aim_line_click_drag_close_enough_shot_success": 0.010752688172043012,
+          "geometry_aim_line_click_drag_confirmed_shot_success": 0.08602150537634409,
+          "geometry_aim_line_click_drag_unconfirmed_fallback_shot_success": 0.053763440860215055,
+          "geometry_aim_line_click_shot_success": 0.21505376344086022,
+          "geometry_aim_line_click_unconfirmed_fallback_shot_success": 0.010752688172043012,
+          "geometry_aim_rule_reject_fallback_shot_success": 0.010752688172043012,
+          "geometry_aim_shot_success": 0.053763440860215055,
+          "geometry_aim_tap_only_final_candidate_fallback_shot_success": 0.010752688172043012,
+          "geometry_aim_unconfirmed_full_power_shot_success": 0.021505376344086023,
+          "power_shot_success": 0.5268817204301075
+        },
+        "aim_decision": {
+          "active_aim": 0.4069767441860465,
+          "keep_current_direction": 0.32558139534883723,
+          "unknown": 0.26744186046511625
+        },
+        "challenge_no_clear_pot_full_power": {
+          "none": 0.9882352941176471,
+          "true": 0.011764705882352941
+        },
+        "cue_ghost_aligned": {
+          "false": 0.023255813953488372,
+          "none": 0.9302325581395349,
+          "true": 0.046511627906976744
+        },
+        "cue_hits_target": {
+          "false": 0.7441860465116279,
+          "none": 0.12790697674418605,
+          "true": 0.12790697674418605
+        },
+        "cue_to_target_distance_bucket": {
+          "close": 0.033707865168539325,
+          "long": 0.07865168539325842,
+          "medium": 0.12359550561797752,
+          "missing": 0.29213483146067415,
+          "unknown": 0.25842696629213485,
+          "very_long": 0.21348314606741572
+        },
+        "current_line_pottable": {
+          "false": 0.6976744186046512,
+          "none": 0.26744186046511625,
+          "true": 0.03488372093023256
+        },
+        "cut_angle_bucket": {
+          "extreme": 0.011111111111111112,
+          "large": 0.022222222222222223,
+          "medium": 0.08888888888888889,
+          "missing": 0.28888888888888886,
+          "small": 0.07777777777777778,
+          "straight": 0.25555555555555554,
+          "unknown": 0.25555555555555554
+        },
+        "has_reference_points": {
+          "false": 0.3023255813953488,
+          "none": 0.26744186046511625,
+          "true": 0.43023255813953487
+        },
+        "legal_group": {
+          "all": 0.021052631578947368,
+          "any": 0.042105263157894736,
+          "challenge": 0.010526315789473684,
+          "challenge_all": 0.010526315789473684,
+          "challenge_any": 0.021052631578947368,
+          "false": 0.010526315789473684,
+          "null": 0.021052631578947368,
+          "solids": 0.010526315789473684,
+          "stripes": 0.021052631578947368,
+          "target": 0.021052631578947368,
+          "target_ball": 0.021052631578947368,
+          "unknown": 0.7894736842105263
+        },
+        "local_geometry_candidate_switch_suppressed": {
+          "false": 0.03529411764705882,
+          "none": 0.9647058823529412
+        },
+        "local_geometry_candidate_switched": {
+          "false": 0.03529411764705882,
+          "none": 0.9647058823529412
+        },
+        "path_blocked": {
+          "false": 0.45348837209302323,
+          "none": 0.5348837209302325,
+          "true": 0.011627906976744186
+        },
+        "pocket_ray_aligned": {
+          "none": 0.9529411764705882,
+          "true": 0.047058823529411764
+        },
+        "power_bucket": {
+          "full": 0.4090909090909091,
+          "light": 0.03409090909090909,
+          "medium": 0.06818181818181818,
+          "strong": 0.4659090909090909,
+          "very_light": 0.022727272727272728
+        },
+        "ranked_unclear_target_shot": {
+          "false": 0.6588235294117647,
+          "true": 0.3411764705882353
+        },
+        "safety_power_cap": {
+          "false": 0.9647058823529412,
+          "true": 0.03529411764705882
+        },
+        "shot_alignment_mode": {
+          "ghost_ball_line_click": 0.20833333333333334,
+          "ghost_ball_line_click_close_enough": 0.010416666666666666,
+          "ghost_ball_line_click_drag_repair": 0.08333333333333333,
+          "ghost_ball_line_click_tap_only_unconfirmed_fallback": 0.010416666666666666,
+          "ghost_ball_line_click_target_path_unconfirmed_full_power": 0.020833333333333332,
+          "green_prediction_and_white_close_to_purple": 0.020833333333333332,
+          "green_prediction_and_white_on_purple": 0.03125,
+          "line_click_drag_unconfirmed": 0.052083333333333336,
+          "line_click_unconfirmed": 0.010416666666666666,
+          "rule_reject_fallback": 0.010416666666666666,
+          "unknown": 0.5104166666666666,
+          "white_on_purple_ghost_only": 0.010416666666666666,
+          "white_on_purple_strict_geometry": 0.020833333333333332
+        },
+        "shot_category": {
+          "power_only_or_break": 0.20689655172413793,
+          "ranked_unclear_target_shot": 0.3333333333333333,
+          "targeted_shot": 0.4367816091954023,
+          "unknown": 0.022988505747126436
+        },
+        "should_aim_candidate": {
+          "false": 0.32558139534883723,
+          "none": 0.26744186046511625,
+          "true": 0.4069767441860465
+        },
+        "should_keep_current_direction_hint": {
+          "false": 0.6976744186046512,
+          "none": 0.26744186046511625,
+          "true": 0.03488372093023256
+        },
+        "target_extension_visible": {
+          "false": 0.6395348837209303,
+          "none": 0.26744186046511625,
+          "true": 0.09302325581395349
+        },
+        "target_legal": {
+          "false": 0.3488372093023256,
+          "none": 0.20930232558139536,
+          "true": 0.4418604651162791
+        },
+        "target_line_enters_pocket": {
+          "false": 0.813953488372093,
+          "none": 0.12790697674418605,
+          "true": 0.05813953488372093
+        },
+        "target_pocket_valid": {
+          "false": 0.023255813953488372,
+          "true": 0.4418604651162791,
+          "unknown": 0.5348837209302325
+        },
+        "target_to_pocket_distance_bucket": {
+          "close": 0.12359550561797752,
+          "long": 0.16853932584269662,
+          "medium": 0.0898876404494382,
+          "missing": 0.29213483146067415,
+          "unknown": 0.25842696629213485,
+          "very_long": 0.06741573033707865
+        }
+      },
+      "bad": {
+        "action": {
+          "localaimscan": 0.4444444444444444,
+          "powershot": 0.5555555555555556
+        },
+        "action_status": {
+          "geometry_aim_line_click_drag_close_enough_shot_success": 0.013114754098360656,
+          "geometry_aim_line_click_drag_confirmed_shot_success": 0.14098360655737704,
+          "geometry_aim_line_click_drag_unconfirmed_fallback_shot_success": 0.05245901639344262,
+          "geometry_aim_line_click_shot_success": 0.15081967213114755,
+          "geometry_aim_line_click_unconfirmed_fallback_shot_success": 0.006557377049180328,
+          "geometry_aim_rule_reject_fallback_shot_success": 0.03934426229508197,
+          "geometry_aim_shot_success": 0.019672131147540985,
+          "geometry_aim_tap_only_final_candidate_fallback_shot_success": 0.006557377049180328,
+          "geometry_aim_unconfirmed_full_power_shot_success": 0.029508196721311476,
+          "power_shot_success": 0.5409836065573771
+        },
+        "aim_decision": {
+          "active_aim": 0.40268456375838924,
+          "keep_current_direction": 0.4161073825503356,
+          "unknown": 0.18120805369127516
+        },
+        "challenge_no_clear_pot_full_power": {
+          "none": 0.9663299663299664,
+          "true": 0.03367003367003367
+        },
+        "cue_ghost_aligned": {
+          "false": 0.003355704697986577,
+          "none": 0.9765100671140939,
+          "true": 0.020134228187919462
+        },
+        "cue_hits_target": {
+          "false": 0.8859060402684564,
+          "none": 0.04697986577181208,
+          "true": 0.06711409395973154
+        },
+        "cue_to_target_distance_bucket": {
+          "close": 0.06976744186046512,
+          "long": 0.11627906976744186,
+          "medium": 0.13953488372093023,
+          "missing": 0.34551495016611294,
+          "unknown": 0.17940199335548174,
+          "very_long": 0.14950166112956811
+        },
+        "current_line_pottable": {
+          "false": 0.802013422818792,
+          "none": 0.18120805369127516,
+          "true": 0.016778523489932886
+        },
+        "cut_angle_bucket": {
+          "extreme": 0.026490066225165563,
+          "large": 0.026490066225165563,
+          "medium": 0.033112582781456956,
+          "missing": 0.3443708609271523,
+          "small": 0.09933774834437085,
+          "straight": 0.2913907284768212,
+          "unknown": 0.17880794701986755
+        },
+        "has_reference_points": {
+          "false": 0.348993288590604,
+          "none": 0.18120805369127516,
+          "true": 0.4697986577181208
+        },
+        "legal_group": {
+          "all": 0.006514657980456026,
+          "any": 0.02280130293159609,
+          "challenge": 0.006514657980456026,
+          "challenge_all": 0.006514657980456026,
+          "challenge_any": 0.029315960912052116,
+          "false": 0.006514657980456026,
+          "null": 0.006514657980456026,
+          "solids": 0.013029315960912053,
+          "stripes": 0.009771986970684038,
+          "target": 0.003257328990228013,
+          "target_ball": 0.009771986970684038,
+          "unknown": 0.8794788273615635
+        },
+        "local_geometry_candidate_switch_suppressed": {
+          "false": 0.09427609427609428,
+          "none": 0.9057239057239057
+        },
+        "local_geometry_candidate_switched": {
+          "false": 0.09427609427609428,
+          "none": 0.9057239057239057
+        },
+        "path_blocked": {
+          "false": 0.4697986577181208,
+          "none": 0.5167785234899329,
+          "true": 0.013422818791946308
+        },
+        "pocket_ray_aligned": {
+          "none": 0.9865319865319865,
+          "true": 0.013468013468013467
+        },
+        "power_bucket": {
+          "full": 0.5166666666666667,
+          "light": 0.02666666666666667,
+          "medium": 0.07666666666666666,
+          "strong": 0.3566666666666667,
+          "very_light": 0.023333333333333334
+        },
+        "ranked_unclear_target_shot": {
+          "false": 0.5824915824915825,
+          "true": 0.4175084175084175
+        },
+        "safety_power_cap": {
+          "false": 0.9696969696969697,
+          "true": 0.030303030303030304
+        },
+        "shot_alignment_mode": {
+          "ghost_ball_line_click": 0.14935064935064934,
+          "ghost_ball_line_click_close_enough": 0.012987012987012988,
+          "ghost_ball_line_click_drag_repair": 0.1396103896103896,
+          "ghost_ball_line_click_tap_only_unconfirmed_fallback": 0.006493506493506494,
+          "ghost_ball_line_click_target_path_unconfirmed_full_power": 0.02922077922077922,
+          "green_prediction_and_white_close_to_purple": 0.003246753246753247,
+          "green_prediction_and_white_on_purple": 0.012987012987012988,
+          "line_click_drag_unconfirmed": 0.05194805194805195,
+          "line_click_unconfirmed": 0.006493506493506494,
+          "rule_reject_fallback": 0.03896103896103896,
+          "unknown": 0.5357142857142857,
+          "white_on_purple_ghost_only": 0.00974025974025974,
+          "white_on_purple_strict_geometry": 0.003246753246753247
+        },
+        "shot_category": {
+          "power_only_or_break": 0.15384615384615385,
+          "ranked_unclear_target_shot": 0.41471571906354515,
+          "targeted_shot": 0.39464882943143814,
+          "unknown": 0.03678929765886288
+        },
+        "should_aim_candidate": {
+          "false": 0.41946308724832215,
+          "none": 0.18120805369127516,
+          "true": 0.39932885906040266
+        },
+        "should_keep_current_direction_hint": {
+          "false": 0.802013422818792,
+          "none": 0.18120805369127516,
+          "true": 0.016778523489932886
+        },
+        "target_extension_visible": {
+          "false": 0.7953020134228188,
+          "none": 0.18120805369127516,
+          "true": 0.02348993288590604
+        },
+        "target_legal": {
+          "false": 0.40268456375838924,
+          "none": 0.15436241610738255,
+          "true": 0.4429530201342282
+        },
+        "target_line_enters_pocket": {
+          "false": 0.8691275167785235,
+          "none": 0.04697986577181208,
+          "true": 0.08389261744966443
+        },
+        "target_pocket_valid": {
+          "false": 0.050335570469798654,
+          "true": 0.4966442953020134,
+          "unknown": 0.45302013422818793
+        },
+        "target_to_pocket_distance_bucket": {
+          "close": 0.04983388704318937,
+          "long": 0.23588039867109634,
+          "medium": 0.1461794019933555,
+          "missing": 0.34551495016611294,
+          "unknown": 0.17940199335548174,
+          "very_long": 0.04318936877076412
+        }
+      }
+    },
+    "features": [
+      "action",
+      "action_status",
+      "aim_decision",
+      "challenge_no_clear_pot_full_power",
+      "cue_ghost_aligned",
+      "cue_hits_target",
+      "cue_to_target_distance_bucket",
+      "current_line_pottable",
+      "cut_angle_bucket",
+      "has_reference_points",
+      "legal_group",
+      "local_geometry_candidate_switch_suppressed",
+      "local_geometry_candidate_switched",
+      "path_blocked",
+      "pocket_ray_aligned",
+      "power_bucket",
+      "ranked_unclear_target_shot",
+      "safety_power_cap",
+      "shot_alignment_mode",
+      "shot_category",
+      "should_aim_candidate",
+      "should_keep_current_direction_hint",
+      "target_extension_visible",
+      "target_legal",
+      "target_line_enters_pocket",
+      "target_pocket_valid",
+      "target_to_pocket_distance_bucket"
+    ]
+  },
+  "shot_ranker": {
+    "type": "categorical_naive_bayes",
+    "classes": [
+      "good",
+      "bad"
+    ],
+    "class_counts": {
+      "bad": 1122,
+      "good": 177
+    },
+    "priors": {
+      "good": 0.13681783243658724,
+      "bad": 0.8631821675634127
+    },
+    "likelihoods": {
+      "good": {
+        "action": {
+          "localaimscan": 0.9776536312849162,
+          "powershot": 0.0223463687150838
+        },
+        "action_status": {
+          "candidate": 1.0
+        },
+        "aim_decision": {
+          "aim_candidate": 0.9776536312849162,
+          "keep_current_direction": 0.0223463687150838
+        },
+        "challenge_no_clear_pot_full_power": {
+          "false": 1.0
+        },
+        "cue_hits_target": {
+          "false": 0.9776536312849162,
+          "true": 0.0223463687150838
+        },
+        "cue_to_target_distance_bucket": {
+          "close": 0.1712707182320442,
+          "long": 0.1712707182320442,
+          "medium": 0.32044198895027626,
+          "very_long": 0.3370165745856354
+        },
+        "current_line_pottable": {
+          "false": 0.9776536312849162,
+          "true": 0.0223463687150838
+        },
+        "cut_angle_bucket": {
+          "extreme": 0.027472527472527472,
+          "large": 0.06043956043956044,
+          "medium": 0.09340659340659341,
+          "small": 0.3021978021978022,
+          "straight": 0.5164835164835165
+        },
+        "has_reference_points": {
+          "true": 1.0
+        },
+        "legal_group": {
+          "all": 0.016042780748663103,
+          "any": 0.026737967914438502,
+          "challenge": 0.0053475935828877,
+          "challenge_all": 0.0106951871657754,
+          "challenge_any": 0.026737967914438502,
+          "solids": 0.0106951871657754,
+          "stripes": 0.016042780748663103,
+          "target": 0.0106951871657754,
+          "target_ball": 0.0213903743315508,
+          "unknown": 0.8556149732620321
+        },
+        "local_geometry_candidate_switch_suppressed": {
+          "false": 1.0
+        },
+        "local_geometry_candidate_switched": {
+          "false": 1.0
+        },
+        "path_blocked": {
+          "false": 0.9888268156424581,
+          "true": 0.0111731843575419
+        },
+        "power_bucket": {
+          "medium": 0.0223463687150838,
+          "strong": 0.9776536312849162
+        },
+        "ranked_unclear_target_shot": {
+          "false": 1.0
+        },
+        "safety_power_cap": {
+          "false": 1.0
+        },
+        "shot_alignment_mode": {
+          "candidate": 1.0
+        },
+        "shot_category": {
+          "targeted_shot": 1.0
+        },
+        "should_aim_candidate": {
+          "false": 0.0223463687150838,
+          "true": 0.9776536312849162
+        },
+        "should_keep_current_direction_hint": {
+          "false": 0.9776536312849162,
+          "true": 0.0223463687150838
+        },
+        "target_legal": {
+          "false": 0.005555555555555556,
+          "none": 0.3888888888888889,
+          "true": 0.6055555555555555
+        },
+        "target_line_enters_pocket": {
+          "false": 0.9776536312849162,
+          "true": 0.0223463687150838
+        },
+        "target_pocket_valid": {
+          "true": 1.0
+        },
+        "target_to_pocket_distance_bucket": {
+          "close": 0.15469613259668508,
+          "long": 0.425414364640884,
+          "medium": 0.30939226519337015,
+          "very_long": 0.11049723756906077
+        }
+      },
+      "bad": {
+        "action": {
+          "localaimscan": 0.9973309608540926,
+          "powershot": 0.0026690391459074734
+        },
+        "action_status": {
+          "candidate": 1.0
+        },
+        "aim_decision": {
+          "aim_candidate": 0.9973309608540926,
+          "keep_current_direction": 0.0026690391459074734
+        },
+        "challenge_no_clear_pot_full_power": {
+          "false": 1.0
+        },
+        "cue_hits_target": {
+          "false": 0.9973309608540926,
+          "true": 0.0026690391459074734
+        },
+        "cue_to_target_distance_bucket": {
+          "close": 0.23978685612788633,
+          "long": 0.1127886323268206,
+          "medium": 0.16518650088809947,
+          "very_long": 0.4822380106571936
+        },
+        "current_line_pottable": {
+          "false": 0.9973309608540926,
+          "true": 0.0026690391459074734
+        },
+        "cut_angle_bucket": {
+          "extreme": 0.7231588287488908,
+          "large": 0.11535048802129548,
+          "medium": 0.07630878438331855,
+          "small": 0.061224489795918366,
+          "straight": 0.023957409050576754
+        },
+        "has_reference_points": {
+          "true": 1.0
+        },
+        "legal_group": {
+          "all": 0.00441696113074205,
+          "any": 0.014134275618374558,
+          "challenge": 0.0017667844522968198,
+          "challenge_all": 0.00265017667844523,
+          "challenge_any": 0.015901060070671377,
+          "solids": 0.0017667844522968198,
+          "stripes": 0.007950530035335688,
+          "target": 0.0017667844522968198,
+          "target_ball": 0.0008833922261484099,
+          "unknown": 0.9487632508833922
+        },
+        "local_geometry_candidate_switch_suppressed": {
+          "false": 1.0
+        },
+        "local_geometry_candidate_switched": {
+          "false": 1.0
+        },
+        "path_blocked": {
+          "false": 0.7784697508896797,
+          "true": 0.2215302491103203
+        },
+        "power_bucket": {
+          "medium": 0.07651245551601424,
+          "strong": 0.9234875444839857
+        },
+        "ranked_unclear_target_shot": {
+          "false": 1.0
+        },
+        "safety_power_cap": {
+          "false": 1.0
+        },
+        "shot_alignment_mode": {
+          "candidate": 1.0
+        },
+        "shot_category": {
+          "targeted_shot": 1.0
+        },
+        "should_aim_candidate": {
+          "false": 0.0026690391459074734,
+          "true": 0.9973309608540926
+        },
+        "should_keep_current_direction_hint": {
+          "false": 0.9973309608540926,
+          "true": 0.0026690391459074734
+        },
+        "target_legal": {
+          "false": 0.08088888888888889,
+          "none": 0.47733333333333333,
+          "true": 0.44177777777777777
+        },
+        "target_line_enters_pocket": {
+          "false": 0.9973309608540926,
+          "true": 0.0026690391459074734
+        },
+        "target_pocket_valid": {
+          "true": 1.0
+        },
+        "target_to_pocket_distance_bucket": {
+          "close": 0.14298401420959148,
+          "long": 0.21580817051509768,
+          "medium": 0.238898756660746,
+          "very_long": 0.40230905861456484
+        }
+      }
+    },
+    "features": [
+      "action",
+      "action_status",
+      "aim_decision",
+      "challenge_no_clear_pot_full_power",
+      "cue_hits_target",
+      "cue_to_target_distance_bucket",
+      "current_line_pottable",
+      "cut_angle_bucket",
+      "has_reference_points",
+      "legal_group",
+      "local_geometry_candidate_switch_suppressed",
+      "local_geometry_candidate_switched",
+      "path_blocked",
+      "power_bucket",
+      "ranked_unclear_target_shot",
+      "safety_power_cap",
+      "shot_alignment_mode",
+      "shot_category",
+      "should_aim_candidate",
+      "should_keep_current_direction_hint",
+      "target_legal",
+      "target_line_enters_pocket",
+      "target_pocket_valid",
+      "target_to_pocket_distance_bucket"
+    ],
+    "status": "trained_from_candidate_rankings"
+  },
+  "direction_gate": {
+    "type": "categorical_naive_bayes",
+    "classes": [
+      "keep_current_direction",
+      "aim_required"
+    ],
+    "class_counts": {
+      "aim_required": 282,
+      "keep_current_direction": 22
+    },
+    "priors": {
+      "keep_current_direction": 0.07516339869281045,
+      "aim_required": 0.9248366013071896
+    },
+    "likelihoods": {
+      "keep_current_direction": {
+        "action": {
+          "localaimscan": 0.125,
+          "powershot": 0.875
+        },
+        "action_status": {
+          "geometry_aim_line_click_drag_close_enough_shot_success": 0.03225806451612903,
+          "geometry_aim_line_click_drag_confirmed_shot_success": 0.06451612903225806,
+          "geometry_aim_line_click_drag_unconfirmed_fallback_shot_success": 0.03225806451612903,
+          "geometry_aim_line_click_shot_success": 0.03225806451612903,
+          "geometry_aim_rule_reject_fallback_shot_success": 0.06451612903225806,
+          "geometry_aim_shot_success": 0.03225806451612903,
+          "geometry_aim_tap_only_final_candidate_fallback_shot_success": 0.03225806451612903,
+          "geometry_aim_unconfirmed_full_power_shot_success": 0.03225806451612903,
+          "power_shot_success": 0.6774193548387096
+        },
+        "aim_decision": {
+          "active_aim": 0.12,
+          "keep_current_direction": 0.72,
+          "unknown": 0.16
+        },
+        "challenge_no_clear_pot_full_power": {
+          "none": 0.9166666666666666,
+          "true": 0.08333333333333333
+        },
+        "cue_ghost_aligned": {
+          "false": 0.04,
+          "none": 0.92,
+          "true": 0.04
+        },
+        "cue_hits_target": {
+          "false": 0.84,
+          "none": 0.08,
+          "true": 0.08
+        },
+        "cue_to_target_distance_bucket": {
+          "close": 0.03571428571428571,
+          "long": 0.10714285714285714,
+          "medium": 0.07142857142857142,
+          "missing": 0.5714285714285714,
+          "unknown": 0.14285714285714285,
+          "very_long": 0.07142857142857142
+        },
+        "current_line_pottable": {
+          "false": 0.76,
+          "none": 0.16,
+          "true": 0.08
+        },
+        "cut_angle_bucket": {
+          "extreme": 0.06896551724137931,
+          "large": 0.034482758620689655,
+          "medium": 0.06896551724137931,
+          "missing": 0.5517241379310345,
+          "small": 0.06896551724137931,
+          "straight": 0.06896551724137931,
+          "unknown": 0.13793103448275862
+        },
+        "has_reference_points": {
+          "false": 0.64,
+          "none": 0.16,
+          "true": 0.2
+        },
+        "legal_group": {
+          "all": 0.03125,
+          "any": 0.03125,
+          "challenge": 0.0625,
+          "challenge_all": 0.03125,
+          "challenge_any": 0.03125,
+          "null": 0.03125,
+          "stripes": 0.0625,
+          "target": 0.03125,
+          "target_ball": 0.03125,
+          "unknown": 0.65625
+        },
+        "local_geometry_candidate_switch_suppressed": {
+          "false": 0.08333333333333333,
+          "none": 0.9166666666666666
+        },
+        "local_geometry_candidate_switched": {
+          "false": 0.08333333333333333,
+          "none": 0.9166666666666666
+        },
+        "path_blocked": {
+          "false": 0.16,
+          "none": 0.8,
+          "true": 0.04
+        },
+        "pocket_ray_aligned": {
+          "none": 0.9583333333333334,
+          "true": 0.041666666666666664
+        },
+        "power_bucket": {
+          "full": 0.84,
+          "medium": 0.04,
+          "strong": 0.12
+        },
+        "ranked_unclear_target_shot": {
+          "false": 0.125,
+          "true": 0.875
+        },
+        "safety_power_cap": {
+          "false": 1.0
+        },
+        "shot_alignment_mode": {
+          "ghost_ball_line_click": 0.030303030303030304,
+          "ghost_ball_line_click_close_enough": 0.030303030303030304,
+          "ghost_ball_line_click_drag_repair": 0.06060606060606061,
+          "ghost_ball_line_click_tap_only_unconfirmed_fallback": 0.030303030303030304,
+          "ghost_ball_line_click_target_path_unconfirmed_full_power": 0.030303030303030304,
+          "green_prediction_and_white_close_to_purple": 0.030303030303030304,
+          "green_prediction_and_white_on_purple": 0.030303030303030304,
+          "line_click_drag_unconfirmed": 0.030303030303030304,
+          "rule_reject_fallback": 0.06060606060606061,
+          "unknown": 0.6363636363636364,
+          "white_on_purple_strict_geometry": 0.030303030303030304
+        },
+        "shot_category": {
+          "power_only_or_break": 0.04,
+          "ranked_unclear_target_shot": 0.84,
+          "targeted_shot": 0.12
+        },
+        "should_aim_candidate": {
+          "false": 0.72,
+          "none": 0.16,
+          "true": 0.12
+        },
+        "should_keep_current_direction_hint": {
+          "false": 0.76,
+          "none": 0.16,
+          "true": 0.08
+        },
+        "target_extension_visible": {
+          "false": 0.76,
+          "none": 0.16,
+          "true": 0.08
+        },
+        "target_legal": {
+          "false": 0.76,
+          "none": 0.08,
+          "true": 0.16
+        },
+        "target_line_enters_pocket": {
+          "false": 0.84,
+          "none": 0.08,
+          "true": 0.08
+        },
+        "target_pocket_valid": {
+          "true": 0.20833333333333334,
+          "unknown": 0.7916666666666666
+        },
+        "target_to_pocket_distance_bucket": {
+          "close": 0.03571428571428571,
+          "long": 0.03571428571428571,
+          "medium": 0.10714285714285714,
+          "missing": 0.5714285714285714,
+          "unknown": 0.14285714285714285,
+          "very_long": 0.10714285714285714
+        }
+      },
+      "aim_required": {
+        "action": {
+          "localaimscan": 0.5246478873239436,
+          "powershot": 0.4753521126760563
+        },
+        "action_status": {
+          "geometry_aim_line_click_drag_close_enough_shot_success": 0.013745704467353952,
+          "geometry_aim_line_click_drag_confirmed_shot_success": 0.16838487972508592,
+          "geometry_aim_line_click_drag_unconfirmed_fallback_shot_success": 0.06872852233676977,
+          "geometry_aim_line_click_shot_success": 0.19243986254295534,
+          "geometry_aim_rule_reject_fallback_shot_success": 0.027491408934707903,
+          "geometry_aim_shot_success": 0.024054982817869417,
+          "geometry_aim_tap_only_final_candidate_fallback_shot_success": 0.006872852233676976,
+          "geometry_aim_unconfirmed_full_power_shot_success": 0.03436426116838488,
+          "power_shot_success": 0.4639175257731959
+        },
+        "aim_decision": {
+          "active_aim": 0.5228070175438596,
+          "keep_current_direction": 0.4666666666666667,
+          "unknown": 0.010526315789473684
+        },
+        "challenge_no_clear_pot_full_power": {
+          "none": 0.9683098591549296,
+          "true": 0.03169014084507042
+        },
+        "cue_ghost_aligned": {
+          "false": 0.007017543859649123,
+          "none": 0.9719298245614035,
+          "true": 0.021052631578947368
+        },
+        "cue_hits_target": {
+          "false": 0.9438596491228071,
+          "none": 0.0035087719298245615,
+          "true": 0.05263157894736842
+        },
+        "cue_to_target_distance_bucket": {
+          "close": 0.0798611111111111,
+          "long": 0.13541666666666666,
+          "medium": 0.17708333333333334,
+          "missing": 0.3923611111111111,
+          "unknown": 0.010416666666666666,
+          "very_long": 0.2048611111111111
+        },
+        "current_line_pottable": {
+          "false": 0.968421052631579,
+          "none": 0.010526315789473684,
+          "true": 0.021052631578947368
+        },
+        "cut_angle_bucket": {
+          "extreme": 0.02422145328719723,
+          "large": 0.020761245674740483,
+          "medium": 0.05536332179930796,
+          "missing": 0.39100346020761245,
+          "small": 0.12110726643598616,
+          "straight": 0.3771626297577855,
+          "unknown": 0.010380622837370242
+        },
+        "has_reference_points": {
+          "false": 0.39649122807017545,
+          "none": 0.010526315789473684,
+          "true": 0.5929824561403508
+        },
+        "legal_group": {
+          "all": 0.010273972602739725,
+          "any": 0.03424657534246575,
+          "challenge": 0.003424657534246575,
+          "challenge_all": 0.00684931506849315,
+          "challenge_any": 0.03424657534246575,
+          "null": 0.00684931506849315,
+          "stripes": 0.010273972602739725,
+          "target": 0.00684931506849315,
+          "target_ball": 0.00684931506849315,
+          "unknown": 0.8801369863013698
+        },
+        "local_geometry_candidate_switch_suppressed": {
+          "false": 0.10211267605633803,
+          "none": 0.897887323943662
+        },
+        "local_geometry_candidate_switched": {
+          "false": 0.10211267605633803,
+          "none": 0.897887323943662
+        },
+        "path_blocked": {
+          "false": 0.543859649122807,
+          "none": 0.4456140350877193,
+          "true": 0.010526315789473684
+        },
+        "pocket_ray_aligned": {
+          "none": 0.9788732394366197,
+          "true": 0.02112676056338028
+        },
+        "power_bucket": {
+          "full": 0.5298245614035088,
+          "medium": 0.007017543859649123,
+          "strong": 0.4631578947368421
+        },
+        "ranked_unclear_target_shot": {
+          "false": 0.5352112676056338,
+          "true": 0.4647887323943662
+        },
+        "safety_power_cap": {
+          "false": 1.0
+        },
+        "shot_alignment_mode": {
+          "ghost_ball_line_click": 0.19112627986348124,
+          "ghost_ball_line_click_close_enough": 0.013651877133105802,
+          "ghost_ball_line_click_drag_repair": 0.16723549488054607,
+          "ghost_ball_line_click_tap_only_unconfirmed_fallback": 0.006825938566552901,
+          "ghost_ball_line_click_target_path_unconfirmed_full_power": 0.034129692832764506,
+          "green_prediction_and_white_close_to_purple": 0.006825938566552901,
+          "green_prediction_and_white_on_purple": 0.017064846416382253,
+          "line_click_drag_unconfirmed": 0.06825938566552901,
+          "rule_reject_fallback": 0.027303754266211604,
+          "unknown": 0.46075085324232085,
+          "white_on_purple_strict_geometry": 0.006825938566552901
+        },
+        "shot_category": {
+          "power_only_or_break": 0.028070175438596492,
+          "ranked_unclear_target_shot": 0.4631578947368421,
+          "targeted_shot": 0.5087719298245614
+        },
+        "should_aim_candidate": {
+          "false": 0.47017543859649125,
+          "none": 0.010526315789473684,
+          "true": 0.519298245614035
+        },
+        "should_keep_current_direction_hint": {
+          "false": 0.968421052631579,
+          "none": 0.010526315789473684,
+          "true": 0.021052631578947368
+        },
+        "target_extension_visible": {
+          "false": 0.9438596491228071,
+          "none": 0.010526315789473684,
+          "true": 0.0456140350877193
+        },
+        "target_legal": {
+          "false": 0.43508771929824563,
+          "none": 0.007017543859649123,
+          "true": 0.5578947368421052
+        },
+        "target_line_enters_pocket": {
+          "false": 0.9473684210526315,
+          "none": 0.0035087719298245615,
+          "true": 0.04912280701754386
+        },
+        "target_pocket_valid": {
+          "true": 0.5950704225352113,
+          "unknown": 0.40492957746478875
+        },
+        "target_to_pocket_distance_bucket": {
+          "close": 0.08680555555555555,
+          "long": 0.2847222222222222,
+          "medium": 0.1701388888888889,
+          "missing": 0.3923611111111111,
+          "unknown": 0.010416666666666666,
+          "very_long": 0.05555555555555555
+        }
+      }
+    },
+    "features": [
+      "action",
+      "action_status",
+      "aim_decision",
+      "challenge_no_clear_pot_full_power",
+      "cue_ghost_aligned",
+      "cue_hits_target",
+      "cue_to_target_distance_bucket",
+      "current_line_pottable",
+      "cut_angle_bucket",
+      "has_reference_points",
+      "legal_group",
+      "local_geometry_candidate_switch_suppressed",
+      "local_geometry_candidate_switched",
+      "path_blocked",
+      "pocket_ray_aligned",
+      "power_bucket",
+      "ranked_unclear_target_shot",
+      "safety_power_cap",
+      "shot_alignment_mode",
+      "shot_category",
+      "should_aim_candidate",
+      "should_keep_current_direction_hint",
+      "target_extension_visible",
+      "target_legal",
+      "target_line_enters_pocket",
+      "target_pocket_valid",
+      "target_to_pocket_distance_bucket"
+    ],
+    "status": "trained"
+  },
+  "asset_exported_at": "2026-07-28T02:18:16.696404+00:00",
+  "asset_source": "work\\training_self_evolution\\challengers\\20260728_101805_power_component\\fast_policy_training_control.json",
+  "policy_scope": "shared_potting",
+  "training_dataset_scope": "reviewed_work_union",
+  "training_trigger_mode": "training_arena",
+  "component_promotion": {
+    "component": "training_targeted_power_knn",
+    "components": [
+      "training_targeted_power_knn"
+    ],
+    "cycle_id": "20260728_101805_power_component",
+    "source_challenger": "D:\\Projects\\swarmclaw\\work\\training_self_evolution\\challengers\\20260728_101805_power_component\\fast_policy.json",
+    "preserved_components": [
+      "shot_ranker",
+      "runtime_geometry_gate",
+      "direction_gate",
+      "recommended_power"
+    ],
+    "champion_aim_control_knn_rows": 30.0,
+    "challenger_aim_control_knn_rows": 29.0,
+    "champion_nonzero_delta_angle_records": 25.0,
+    "challenger_nonzero_delta_angle_records": 14.0,
+    "champion_training_targeted_power_knn_rows": 0,
+    "challenger_training_targeted_power_knn_rows": 9.0,
+    "champion_training_targeted_power_correction_records": 0,
+    "challenger_training_targeted_power_correction_records": 2.0
+  },
+  "training_targeted_power_knn": {
+    "type": "knn_training_targeted_power_regressor",
+    "status": "ready",
+    "k": 5,
+    "rows": 9,
+    "feature_space": [
+      "cut_angle_deg",
+      "cue_ghost_distance_norm",
+      "target_pocket_distance_norm",
+      "cue_ghost_to_target_pocket_ratio"
+    ],
+    "feature_weights": {
+      "cut_angle_deg": 1.2,
+      "cue_ghost_distance_norm": 1.0,
+      "target_pocket_distance_norm": 1.0,
+      "cue_ghost_to_target_pocket_ratio": 0.6
+    },
+    "angular_features": [
+      "cut_angle_deg"
+    ],
+    "distance_metric": "weighted_geometry_with_circular_angle_difference",
+    "output": "correct_power",
+    "scope": "8_ball_training_arena_only",
+    "power_range": {
+      "min": 0.35,
+      "max": 0.9
+    },
+    "correct_power_summary": {
+      "count": 9,
+      "median": 0.78,
+      "min": 0.45,
+      "max": 0.82
+    },
+    "correction_records": 2,
+    "foul_risk_records": 1,
+    "records": [
+      {
+        "source_session": "20260728_001639",
+        "source_step": 3,
+        "outcome": "success",
+        "failure_reason": "unknown",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.7,
+        "executed_power": 0.78,
+        "correction_delta": -0.08,
+        "teacher_confidence": 0.72,
+        "sample_weight": 0.72,
+        "features": {
+          "cut_angle_deg": 31.99,
+          "cue_ghost_distance_norm": 0.208,
+          "target_pocket_distance_norm": 0.215,
+          "cue_ghost_to_target_pocket_ratio": 0.9663
+        }
+      },
+      {
+        "source_session": "20260728_001639",
+        "source_step": 30,
+        "outcome": "success",
+        "failure_reason": "unknown",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.82,
+        "executed_power": 0.82,
+        "correction_delta": 0.0,
+        "teacher_confidence": 0.78,
+        "sample_weight": 0.78,
+        "features": {
+          "cut_angle_deg": 32.87,
+          "cue_ghost_distance_norm": 0.442,
+          "target_pocket_distance_norm": 0.527,
+          "cue_ghost_to_target_pocket_ratio": 0.837
+        }
+      },
+      {
+        "source_session": "20260728_071534",
+        "source_step": 27,
+        "outcome": "success",
+        "failure_reason": "unknown",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.78,
+        "executed_power": 0.78,
+        "correction_delta": 0.0,
+        "teacher_confidence": 0.84,
+        "sample_weight": 0.84,
+        "features": {
+          "cut_angle_deg": 13.44,
+          "cue_ghost_distance_norm": 0.584,
+          "target_pocket_distance_norm": 0.532,
+          "cue_ghost_to_target_pocket_ratio": 1.0976
+        }
+      },
+      {
+        "source_session": "20260728_074734",
+        "source_step": 3,
+        "outcome": "success",
+        "failure_reason": "unknown",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.78,
+        "executed_power": 0.78,
+        "correction_delta": 0.0,
+        "teacher_confidence": 0.9,
+        "sample_weight": 0.9,
+        "features": {
+          "cut_angle_deg": 31.99,
+          "cue_ghost_distance_norm": 0.208,
+          "target_pocket_distance_norm": 0.215,
+          "cue_ghost_to_target_pocket_ratio": 0.9663
+        }
+      },
+      {
+        "source_session": "20260728_074734",
+        "source_step": 11,
+        "outcome": "miss",
+        "failure_reason": "too_heavy",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.78,
+        "executed_power": 0.78,
+        "correction_delta": 0.0,
+        "teacher_confidence": 0.78,
+        "sample_weight": 0.78,
+        "features": {
+          "cut_angle_deg": 14.48,
+          "cue_ghost_distance_norm": 0.603,
+          "target_pocket_distance_norm": 0.466,
+          "cue_ghost_to_target_pocket_ratio": 1.2936
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 3,
+        "outcome": "success",
+        "failure_reason": "unknown",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.78,
+        "executed_power": 0.78,
+        "correction_delta": 0.0,
+        "teacher_confidence": 0.86,
+        "sample_weight": 0.86,
+        "features": {
+          "cut_angle_deg": 30.81,
+          "cue_ghost_distance_norm": 0.206,
+          "target_pocket_distance_norm": 0.216,
+          "cue_ghost_to_target_pocket_ratio": 0.9494
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 11,
+        "outcome": "success",
+        "failure_reason": "unknown",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.78,
+        "executed_power": 0.78,
+        "correction_delta": 0.0,
+        "teacher_confidence": 0.88,
+        "sample_weight": 0.88,
+        "features": {
+          "cut_angle_deg": 15.72,
+          "cue_ghost_distance_norm": 0.604,
+          "target_pocket_distance_norm": 0.468,
+          "cue_ghost_to_target_pocket_ratio": 1.2914
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 15,
+        "outcome": "miss",
+        "failure_reason": "foul_risk",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.7,
+        "executed_power": 0.7,
+        "correction_delta": 0.0,
+        "teacher_confidence": 0.91,
+        "sample_weight": 0.91,
+        "features": {
+          "cut_angle_deg": 5.42,
+          "cue_ghost_distance_norm": 0.328,
+          "target_pocket_distance_norm": 0.184,
+          "cue_ghost_to_target_pocket_ratio": 1.7808
+        }
+      },
+      {
+        "source_session": "20260728_084421",
+        "source_step": 18,
+        "outcome": "success",
+        "failure_reason": "unknown",
+        "label_source": "labels.correct_power",
+        "correct_power": 0.45,
+        "executed_power": 0.74,
+        "correction_delta": -0.29,
+        "teacher_confidence": 0.82,
+        "sample_weight": 0.82,
+        "features": {
+          "cut_angle_deg": 4.09,
+          "cue_ghost_distance_norm": 0.792,
+          "target_pocket_distance_norm": 0.353,
+          "cue_ghost_to_target_pocket_ratio": 2.2442
+        }
+      }
+    ]
+  }
+}

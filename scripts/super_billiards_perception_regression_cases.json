@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "sessions": [
+    {
+      "session_id": "20260727_141745",
+      "session_dir": "work/live_inspection/20260727_141745_latest/20260727_141745",
+      "steps": [1, 2, 4, 5, 20, 40, 67]
+    },
+    {
+      "session_id": "20260727_145640",
+      "session_dir": "work/smoke_runs/20260727_145640_session",
+      "steps": [1, 2, 3, 6, 10, 15, 16, 17, 29, 34]
+    },
+    {
+      "session_id": "20260727_155802",
+      "session_dir": "work/smoke_runs/20260727_155802_session",
+      "steps": [1, 2, 3, 4, 5, 7, 10, 42]
+    },
+    {
+      "session_id": "20260727_172254",
+      "session_dir": "work/smoke_runs/20260727_172254_session",
+      "steps": [1, 2, 3, 4, 5, 6, 7, 60, 120]
+    },
+    {
+      "session_id": "20260728_020447",
+      "session_dir": "work/training_collection/20260728_020447",
+      "steps": [28]
+    },
+    {
+      "session_id": "20260728_025739",
+      "session_dir": "work/training_collection/20260728_025739",
+      "steps": [33]
+    }
+  ],
+  "derived_cases": [
+    {
+      "case_id": "20260727_172254_runtime_nearest",
+      "session_id": "20260727_172254",
+      "source_image": "work/smoke_runs/20260727_172254_session/post_smoke_device_lossless.png",
+      "resize_width": 768,
+      "resize_height": 346,
+      "resample": "nearest",
+      "expected_cue_center_image": [262.5, 182.3],
+      "scenario": "cue_ball_attached_to_prediction_line_runtime_bitmap"
+    }
+  ],
+  "manual_expected_centers": {
+    "20260727_172254:6": [262.5, 182.3],
+    "20260727_172254:7": [262.5, 182.3],
+    "20260727_172254:60": [262.5, 182.3],
+    "20260727_172254:120": [262.5, 182.3],
+    "20260728_020447:28": [190.5, 117.9]
+  },
+  "manual_expected_green_target_centers": {
+    "20260728_025739:33": [365.8, 186.6]
+  }
+}

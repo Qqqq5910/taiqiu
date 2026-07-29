@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBgPrimary">
+
+    <com.apk.claw.android.widget.CommonToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/permissionReminderContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#33FF5A5A"
+                android:orientation="vertical"
+                android:paddingLeft="24dp"
+                android:paddingTop="16dp"
+                android:paddingRight="24dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:id="@+id/tvPermissionReminderTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/home_permission_reminder_title"
+                    android:textColor="#FFFF5A5A"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvPermissionReminderSubtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif"
+                    android:lineSpacingExtra="0dp"
+                    android:text="@string/home_permission_reminder_subtitle"
+                    android:textColor="#FFFF5A5A"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingLeft="16dp"
+                android:paddingTop="24dp"
+                android:paddingRight="16dp"
+                android:paddingBottom="24dp">
+
+                <com.apk.claw.android.widget.PermissionCardView
+                    android:id="@+id/cardSystemWindow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardIcon="@drawable/permission_system_window"
+                    app:cardTitle="@string/home_card_system_window_title"
+                    app:cardSubtitle="@string/home_card_system_window_subtitle" />
+
+                <com.apk.claw.android.widget.PermissionCardView
+                    android:id="@+id/cardBattery"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardIcon="@drawable/permission_battery"
+                    app:cardTitle="@string/home_card_battery_title"
+                    app:cardSubtitle="@string/home_card_battery_subtitle" />
+
+                <com.apk.claw.android.widget.PermissionCardView
+                    android:id="@+id/cardAccessibility"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardIcon="@drawable/permission_accessibility"
+                    app:cardTitle="@string/home_card_accessibility_title"
+                    app:cardSubtitle="@string/home_card_accessibility_subtitle" />
+
+                <com.apk.claw.android.widget.PermissionCardView
+                    android:id="@+id/cardStorage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardIcon="@drawable/permission_file"
+                    app:cardTitle="@string/home_card_storage_title"
+                    app:cardSubtitle="@string/home_card_storage_subtitle" />
+
+                <com.apk.claw.android.widget.PermissionCardView
+                    android:id="@+id/cardDouyin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    app:cardIcon="@drawable/permission_titok"
+                    app:cardTitle="@string/home_card_douyin_title"
+                    app:cardSubtitle="@string/home_card_douyin_subtitle" />
+
+                <com.apk.claw.android.widget.KButton
+                    android:id="@+id/btnCancelTask"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="24dp"
+                    android:text="@string/home_cancel_task"
+                    android:textSize="16sp"
+                    android:visibility="gone"
+                    app:btnBackground="@color/colorErrorPrimary"
+                    app:btnTextColor="@color/colorErrorOnPrimary" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
